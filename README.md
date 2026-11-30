@@ -12,13 +12,14 @@
 |---|---|---|
 | 简约至上：交互式设计四策略（第2版） | 艺术设计 · 设计 | 什么是简单 / 为什么需要简单 / 怎么做到简单（四策略） |
 | 超越感觉：批判性思考指南（第九版） | 人文社科 · 哲学 | 基础概念 / 易犯的错误 / 策略（三篇十九章） |
+| 阅人无数：突破沟通中的艰难时刻 | 心理自助 · 人际关系 | 明确目标 / 建立并维持亲和（HEAR 与动物模型） / 推进问题解决 |
 
-`simple-and-usable.html`、`beyond-feelings.html` 是两篇笔记的独立源文件，内容与单文件站点内嵌版一致，可单独打开。
+各笔记的 HTML 源文件与站点内嵌内容一致，也可单独打开。
 
 ## 结构
 
 - `index.html` — 汇总网（交付物，单文件）
-- `simple-and-usable.html` / `beyond-feelings.html` — 笔记源文件
+- `simple-and-usable.html` / `beyond-feelings.html` / `rapport.html` — 笔记源文件
 - `assets/` — 封面图、logo、书目数据源（构建单文件时使用）
 
 ## 加新书
