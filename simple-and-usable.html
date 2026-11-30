@@ -11,29 +11,32 @@
 *{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 var(--font)} a{color:var(--link);text-underline-offset:3px} button,summary{-webkit-tap-highlight-color:transparent} :focus-visible{outline:2px solid var(--link);outline-offset:4px}
 main{width:min(100%,1060px);margin:auto;padding:clamp(22px,5vw,54px) clamp(18px,5vw,56px) 32px}.embedded{overflow:hidden}.embedded main{width:100%;margin:0;padding:0 0 8px}.book{margin-bottom:22px} h1{font-size:clamp(2.2rem,5.5vw,3.6rem);letter-spacing:.03em;line-height:1.15;margin:0 0 6px}.book p{margin:0;color:var(--muted);font-size:clamp(14px,2vw,17px)}
 figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);color:var(--root-ink);border-radius:6px}.root p{margin:0 0 6px;font-size:13px;color:var(--root-muted)}.root h2{margin:0;max-width:34ch;font-size:clamp(1.35rem,3vw,2.15rem);line-height:1.35;letter-spacing:.012em;text-wrap:balance}
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
-.col{display:grid;gap:10px;min-width:0}
-.col-head{background:var(--accent);color:#fff;border-radius:6px;padding:10px 14px;text-align:center}
-.col-head b{display:block;font-size:clamp(15px,2vw,17px);line-height:1.4}
-.col-head span{display:block;font-size:12px;opacity:.82;margin-top:1px}
-@media(prefers-color-scheme:dark){.col-head{color:#0c1712}}
+.mod-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.mod-nav button{border:0;border-radius:6px;padding:10px 14px;background:var(--soft);color:var(--ink);cursor:pointer;text-align:left;font:inherit;min-width:0}
+.mod-nav button b{display:block;font-size:15.5px;line-height:1.4}
+.mod-nav button span{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:1px}
+.mod-nav button[aria-current="true"]{background:var(--accent);color:#fff}
+.mod-nav button[aria-current="true"] span{color:inherit;opacity:.85}
+@media(prefers-color-scheme:dark){.mod-nav button[aria-current="true"]{color:#0c1712}}
+.mod{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;align-items:start}
 .card{background:var(--soft);border-radius:6px;min-width:0}
-.card summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:1px 8px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none}
-.card summary::-webkit-details-marker{display:none}
-.card summary::after{content:"+";grid-column:2;grid-row:1/-1;color:var(--link);font-size:19px;text-align:center;line-height:1}
-.card[open] summary::after{content:"−"}
-.card summary:hover .t{color:var(--link)}
-.card .t{font-weight:700;font-size:14.5px;line-height:1.5}
-.card .g{grid-column:1;color:var(--muted);font-size:12.5px;line-height:1.5}
-.card.static .t{padding:10px 12px 0}
-.card .in{margin:0 8px 8px;padding:10px 12px;background:var(--page);border-radius:4px;font-size:13.5px;line-height:1.7}
-.card.static .in{margin-top:6px}
+.card .t{font-weight:700;font-size:14.5px;line-height:1.5;padding:10px 12px 0}
+.card .in{margin:6px 8px 8px;padding:10px 12px;background:var(--page);border-radius:4px;font-size:13.5px;line-height:1.7}
 .card .in p{margin:0}
 .card .in ul{margin:0;padding-left:1.3em}
 .card .in li+li{margin-top:6px}
+details.card>summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:1px 8px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary .t{padding:0}
+details.card>summary .g{grid-column:1;color:var(--muted);font-size:12.5px;line-height:1.5}
+details.card>summary::after{content:"+";grid-column:2;grid-row:1/-1;color:var(--link);font-size:19px;text-align:center;line-height:1}
+details.card[open]{grid-column:1/-1}
+details.card[open]>summary::after{content:"−"}
+details.card>summary:hover .t{color:var(--link)}
 .source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}.source a{display:inline-block;margin-right:8px}
-@media(max-width:640px){.book{margin-bottom:16px}.map{display:block;margin-top:10px}.col{margin-top:14px}.col:first-child{margin-top:0}.source{margin-top:14px}}
-@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.card summary::after{display:none}.card,.col{break-inside:avoid}}
+@media(max-width:640px){.book{margin-bottom:16px}.mod-nav{gap:8px;margin-top:10px}.mod-nav button{padding:9px 10px}.grid{grid-template-columns:1fr}.source{margin-top:14px}}
+@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.mod-nav{display:none}.card{break-inside:avoid}details.card>summary::after{display:none}}
 </style>
 </head>
 <body>
@@ -41,22 +44,28 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
   <header class="book"><h1>简约至上</h1><p>交互式设计四策略（第 2 版）／ 贾尔斯·科尔伯恩</p></header>
   <figure aria-labelledby="thesis">
     <div class="root"><p>全书核心</p><h2 id="thesis">简约不是做得更少，而是让用户更容易把重要的事做成。</h2></div>
-    <div class="map" id="knowledge-map">
-      <div class="col">
-        <div class="col-head"><b>什么是简单</b><span>定义与判准</span></div>
-        <div class="card static"><div class="t">定义</div><div class="in"><p>用户在真实场景中能顺利完成重要的任务，并保有必要的控制。功能少、界面空，不等于用起来简单。</p></div></div>
-        <div class="card static"><div class="t">为谁判断</div><div class="in"><p>专家愿意钻研，尝鲜者愿意试用；主流用户首先想把事情办成。主流程以主流用户为准，不用专家的习惯衡量所有人。</p></div></div>
-        <div class="card static"><div class="t">怎样才算</div><div class="in"><p>观察用户在什么环境里做什么、哪里卡住。用「环境—角色—情节」描述目标体验；赶时间或受干扰时，用户仍能把事办成且知道结果。</p></div></div>
+    <div class="mod-nav" role="tablist" aria-label="全书三大模块">
+      <button type="button" data-mod="what"><b>什么是简单</b><span>定义与判准</span></button>
+      <button type="button" data-mod="why"><b>为什么需要简单</b><span>简单的价值</span></button>
+      <button type="button" data-mod="how" aria-current="true"><b>怎么做到简单</b><span>四种并列策略</span></button>
+    </div>
+    <section class="mod" id="m-what" hidden>
+      <div class="grid">
+        <div class="card"><div class="t">定义</div><div class="in"><p>用户在真实场景中能顺利完成重要的任务，并保有必要的控制。功能少、界面空，不等于用起来简单。</p></div></div>
+        <div class="card"><div class="t">为谁判断</div><div class="in"><p>专家愿意钻研，尝鲜者愿意试用；主流用户首先想把事情办成。主流程以主流用户为准，不用专家的习惯衡量所有人。</p></div></div>
+        <div class="card"><div class="t">怎样才算</div><div class="in"><p>观察用户在什么环境里做什么、哪里卡住。用「环境—角色—情节」描述目标体验；赶时间或受干扰时，用户仍能把事办成且知道结果。</p></div></div>
       </div>
-      <div class="col">
-        <div class="col-head"><b>为什么需要简单</b><span>简单的价值</span></div>
-        <div class="card static"><div class="t">对用户</div><div class="in"><p>少学、少选、少错。把注意力留给任务，而不是先弄懂界面；保住真正有用的选择，不把控制权也删掉。</p></div></div>
-        <div class="card static"><div class="t">对产品</div><div class="in"><p>功能越堆越多，接口、状态和相互影响就越难维护。聚焦核心体验，让产品更容易维护、改进和持续演进。</p></div></div>
-        <div class="card static"><div class="t">价值怎么验</div><div class="in"><p>看整项任务，而不是数一页里少了什么。若只是把麻烦挪到别处，用户没有省力，就不算简化。</p></div></div>
+    </section>
+    <section class="mod" id="m-why" hidden>
+      <div class="grid">
+        <div class="card"><div class="t">对用户</div><div class="in"><p>少学、少选、少错。把注意力留给任务，而不是先弄懂界面；保住真正有用的选择，不把控制权也删掉。</p></div></div>
+        <div class="card"><div class="t">对产品</div><div class="in"><p>功能越堆越多，接口、状态和相互影响就越难维护。聚焦核心体验，让产品更容易维护、改进和持续演进。</p></div></div>
+        <div class="card"><div class="t">价值怎么验</div><div class="in"><p>看整项任务，而不是数一页里少了什么。若只是把麻烦挪到别处，用户没有省力，就不算简化。</p></div></div>
       </div>
-      <div class="col">
-        <div class="col-head"><b>怎么做到简单</b><span>四种并列策略</span></div>
-        <details class="card">
+    </section>
+    <section class="mod" id="m-how">
+      <div class="grid">
+        <details class="card" open>
           <summary><span class="t">删除</span><span class="g">不值得保留，就去掉。</span></summary>
           <div class="in"><ul>
             <li><strong>先给功能排优先级：</strong>列出核心任务必须用到的能力，再删不成熟、价值低或容易导致误操作的功能。低频但必要，不因频率低就删。</li>
@@ -93,15 +102,30 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
           </ul></div>
         </details>
       </div>
-    </div>
+    </section>
   </figure>
   <details class="source"><summary>参考来源</summary><p><a href="https://weread.qq.com/web/reader/7e2323f0715c01677e2cdbf">微信读书</a><a href="https://www.sanmin.com.tw/product/index/006856783">第 2 版目录</a><a href="https://uxpod.com/episodes/simple-and-usable-an-interview-with-giles-colborne.html">作者访谈</a></p></details>
 </main>
 <script>
 'use strict';
 if (window.frameElement) document.documentElement.classList.add('embedded');
-const cards = [...document.querySelectorAll('details.card')];
-window.addEventListener('beforeprint', () => cards.forEach(d => { d.open = true; }));
+const tabs = [...document.querySelectorAll('.mod-nav button')];
+const secs = { what: document.getElementById('m-what'), why: document.getElementById('m-why'), how: document.getElementById('m-how') };
+function show(key) {
+  tabs.forEach(b => b.setAttribute('aria-current', b.dataset.mod === key ? 'true' : 'false'));
+  for (const k in secs) secs[k].hidden = k !== key;
+}
+tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.mod)));
+const expandables = [...document.querySelectorAll('details.card')];
+let saved = null;
+window.addEventListener('beforeprint', () => {
+  saved = { hidden: Object.keys(secs).map(k => secs[k].hidden), open: expandables.map(d => d.open), current: tabs.find(b => b.getAttribute('aria-current') === 'true').dataset.mod };
+  for (const k in secs) secs[k].hidden = false;
+  expandables.forEach(d => { d.open = true; });
+});
+window.addEventListener('afterprint', () => {
+  if (saved) { Object.keys(secs).forEach((k, i) => { secs[k].hidden = saved.hidden[i]; }); expandables.forEach((d, i) => { d.open = saved.open[i]; }); show(saved.current); saved = null; }
+});
 </script>
 </body>
 </html>
