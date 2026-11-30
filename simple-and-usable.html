@@ -11,13 +11,29 @@
 *{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 var(--font)} a{color:var(--link);text-underline-offset:3px} button,summary{-webkit-tap-highlight-color:transparent} :focus-visible{outline:2px solid var(--link);outline-offset:4px}
 main{width:min(100%,1060px);margin:auto;padding:clamp(22px,5vw,54px) clamp(18px,5vw,56px) 32px}.embedded{overflow:hidden}.embedded main{width:100%;margin:0;padding:0 0 8px}.book{margin-bottom:22px} h1{font-size:clamp(2.2rem,5.5vw,3.6rem);letter-spacing:.03em;line-height:1.15;margin:0 0 6px}.book p{margin:0;color:var(--muted);font-size:clamp(14px,2vw,17px)}
 figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);color:var(--root-ink);border-radius:6px}.root p{margin:0 0 6px;font-size:13px;color:var(--root-muted)}.root h2{margin:0;max-width:34ch;font-size:clamp(1.35rem,3vw,2.15rem);line-height:1.35;letter-spacing:.012em;text-wrap:balance}
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:14px}
-.module{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 8px;padding:12px 14px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.module:hover,.module[aria-expanded="true"]{background:var(--soft)}.module[aria-expanded="true"] .module-title{color:var(--link)}.module-title{font-size:clamp(16px,2.2vw,19px);font-weight:800;line-height:1.45}.module-summary{grid-column:1/-1;color:var(--muted);font-size:14px}.toggle{display:grid;place-items:center;min-width:24px;height:26px;font-size:22px;color:var(--link);line-height:1}
-.branch{grid-column:1/-1;grid-row:2;margin-top:8px;padding:4px 14px 2px}.branch h3{font-size:18px;margin:0 0 4px}.branch dl{margin:0}.branch dl>div{padding:9px 0;display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,4fr);gap:4px 14px}.branch dt{font-weight:700}.branch dd{margin:0}.branch dd,.branch li{font-size:15px;max-width:70ch}
-.strategy-list{margin-top:4px}.strategy summary{display:grid;grid-template-columns:4em minmax(0,1fr) 24px;align-items:center;gap:8px;min-height:46px;padding:6px 0;cursor:pointer;list-style:none}.strategy summary::-webkit-details-marker{display:none}.strategy summary::after{content:"+";color:var(--link);font-size:20px;text-align:center;line-height:1}.strategy[open] summary::after{content:"−"}.strategy summary:hover,.strategy[open] summary{color:var(--link)}.strategy summary span{color:var(--muted);font-size:14px}.strategy ul{padding-left:1.4em;margin:0 0 10px 4.1em}.strategy li+li{margin-top:4px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+.col{display:grid;gap:10px;min-width:0}
+.col-head{background:var(--accent);color:#fff;border-radius:6px;padding:10px 14px;text-align:center}
+.col-head b{display:block;font-size:clamp(15px,2vw,17px);line-height:1.4}
+.col-head span{display:block;font-size:12px;opacity:.82;margin-top:1px}
+@media(prefers-color-scheme:dark){.col-head{color:#0c1712}}
+.card{background:var(--soft);border-radius:6px;min-width:0}
+.card summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:1px 8px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"+";grid-column:2;grid-row:1/-1;color:var(--link);font-size:19px;text-align:center;line-height:1}
+.card[open] summary::after{content:"−"}
+.card summary:hover .t{color:var(--link)}
+.card .t{font-weight:700;font-size:14.5px;line-height:1.5}
+.card .g{grid-column:1;color:var(--muted);font-size:12.5px;line-height:1.5}
+.card.static .t{padding:10px 12px 0}
+.card .in{margin:0 8px 8px;padding:10px 12px;background:var(--page);border-radius:4px;font-size:13.5px;line-height:1.7}
+.card.static .in{margin-top:6px}
+.card .in p{margin:0}
+.card .in ul{margin:0;padding-left:1.3em}
+.card .in li+li{margin-top:6px}
 .source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}.source a{display:inline-block;margin-right:8px}
-@media(max-width:640px){.book{margin-bottom:16px}.map{display:block;margin-top:10px}.module{width:100%;margin-top:4px;padding:10px 12px}.module:first-child{margin-top:0}.branch{margin-top:4px;padding:2px 12px}.branch dl>div{grid-template-columns:1fr;gap:2px}.strategy summary{grid-template-columns:3em minmax(0,1fr) 20px;gap:5px}.strategy ul{margin-left:1.5em}.source{margin-top:14px}}
-@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.toggle{display:none}.module,.strategy{break-inside:avoid}}
+@media(max-width:640px){.book{margin-bottom:16px}.map{display:block;margin-top:10px}.col{margin-top:14px}.col:first-child{margin-top:0}.source{margin-top:14px}}
+@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.card summary::after{display:none}.card,.col{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -26,95 +42,66 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
   <figure aria-labelledby="thesis">
     <div class="root"><p>全书核心</p><h2 id="thesis">简约不是做得更少，而是让用户更容易把重要的事做成。</h2></div>
     <div class="map" id="knowledge-map">
-      <button class="module" type="button" id="what" aria-controls="what-detail" aria-expanded="false">
-        <span class="module-title">什么是简单</span><span class="toggle" aria-hidden="true">+</span>
-        <span class="module-summary">定义与判准：用得顺，还能掌握结果。</span>
-      </button>
-      <section class="branch" id="what-detail" aria-labelledby="what" hidden>
-        <h3>简单的定义与判准</h3>
-        <dl>
-          <div><dt>定义</dt><dd>用户在真实场景中能顺利完成重要的任务，并保有必要的控制。功能少、界面空，不等于用起来简单。</dd></div>
-          <div><dt>为谁判断</dt><dd>专家愿意钻研，尝鲜者愿意试用；主流用户首先想把事情办成。主流程以主流用户为准，不用专家的习惯衡量所有人。</dd></div>
-          <div><dt>怎样才算</dt><dd>观察用户在什么环境里做什么、哪里卡住。用「环境—角色—情节」描述目标体验；赶时间或受干扰时，用户仍能把事办成且知道结果。</dd></div>
-        </dl>
-      </section>
-      <button class="module" type="button" id="why" aria-controls="why-detail" aria-expanded="false">
-        <span class="module-title">为什么需要简单</span><span class="toggle" aria-hidden="true">+</span>
-        <span class="module-summary">用户少费力，产品更容易维护和演进。</span>
-      </button>
-      <section class="branch" id="why-detail" aria-labelledby="why" hidden>
-        <h3>简单的价值</h3>
-        <dl>
-          <div><dt>对用户</dt><dd>少学、少选、少错。把注意力留给任务，而不是先弄懂界面；保住真正有用的选择，不把控制权也删掉。</dd></div>
-          <div><dt>对产品</dt><dd>功能越堆越多，接口、状态和相互影响就越难维护。聚焦核心体验，让产品更容易维护、改进和持续演进。</dd></div>
-          <div><dt>价值怎么验</dt><dd>看整项任务，而不是数一页里少了什么。若只是把麻烦挪到别处，用户没有省力，就不算简化。</dd></div>
-        </dl>
-      </section>
-      <button class="module" type="button" id="how" aria-controls="how-detail" aria-expanded="false">
-        <span class="module-title">怎么做到简单</span><span class="toggle" aria-hidden="true">+</span>
-        <span class="module-summary">删除、组织、隐藏、转移。</span>
-      </button>
-      <section class="branch" id="how-detail" aria-labelledby="how" hidden>
-        <h3>四种并列策略</h3>
-        <div class="strategy-list">
-          <details class="strategy">
-            <summary><strong>删除</strong><span>不值得保留，就去掉。</span></summary>
-            <ul>
-              <li><strong>先给功能排优先级：</strong>列出核心任务必须用到的能力，再删不成熟、价值低或容易导致误操作的功能。低频但必要，不因频率低就删。</li>
-              <li><strong>用默认值替用户少做一次决定：</strong>把最适合多数人的选项设为默认；没有实际收益的选项直接不提供。</li>
-              <li><strong>删视觉噪音和多余文字：</strong>删不传递信息的装饰；句子只留行动所需的信息，对话框只在有必要时出现。</li>
-              <li><strong>砍掉时间：</strong>沿主任务走一遍，去掉无意义的步骤、确认和等待。保留会影响判断的反馈，避免删过头。</li>
-            </ul>
-          </details>
-          <details class="strategy">
-            <summary><strong>组织</strong><span>需要保留但难找，就重新安排。</span></summary>
-            <ul>
-              <li><strong>围绕行为分块：</strong>把完成同一件事会用到的功能放在一起；分组边界要清晰，不照搬公司内部的分类。</li>
-              <li><strong>按用户查找时已知的线索排序：</strong>知道名称时可按字母，找常用项时可按热门程度，找历史记录时可按时间。</li>
-              <li><strong>用版面体现关系：</strong>用网格对齐相关内容，用大小、位置、层级和色标表现主次；用熟悉的布局帮人找到参照物。</li>
-              <li><strong>顺着用户的预期路径放入口：</strong>放在用户自然会先去找的地方。让人能通过分组浏览，也能在知道关键词时直接搜索。</li>
-            </ul>
-          </details>
-          <details class="strategy">
-            <summary><strong>隐藏</strong><span>需要保留但不是现在，就按时机呈现。</span></summary>
-            <ul>
-              <li><strong>低频但必要的功能放在次级入口：</strong>主界面先留常用项；为高级功能留明确、稳定的入口。</li>
-              <li><strong>渐进展示：</strong>先给概要或基本操作，用户需要更深入时再展开细节。<strong>阶段展示：</strong>多步任务只显示当前阶段需要的内容。</li>
-              <li><strong>适时出现：</strong>只有当某项操作与当前对象或状态相关时，才显示对应控件。</li>
-              <li><strong>允许定制，保留线索：</strong>可由用户自定义，也可按情境自动调整；无论哪种，都要提示隐藏项在哪里，避免需要时找不到。</li>
-            </ul>
-          </details>
-          <details class="strategy">
-            <summary><strong>转移</strong><span>事情必须做，就交给更合适的一方。</span></summary>
-            <ul>
-              <li><strong>在设备之间转移：</strong>把常用操作留在手边，把复杂操作放到更适合承载它的设备。例如遥控器保留常用按键，复杂设置移到电视屏幕。</li>
-              <li><strong>把规则和核对交给系统：</strong>让银行客户从系统列出的可用账单中选择，而不是要求用户自己猜对日期范围。</li>
-              <li><strong>把判断和创造留给用户：</strong>像菜刀或钢琴一样，提供可自由组合的工具，不把所有人的做法锁死在一种流程里。</li>
-              <li><strong>控制提醒与打断：</strong>把决定留给用户，不等于把每次核对和确认都推给用户；只有值得打断时才主动提醒。</li>
-            </ul>
-          </details>
-        </div>
-      </section>
+      <div class="col">
+        <div class="col-head"><b>什么是简单</b><span>定义与判准</span></div>
+        <div class="card static"><div class="t">定义</div><div class="in"><p>用户在真实场景中能顺利完成重要的任务，并保有必要的控制。功能少、界面空，不等于用起来简单。</p></div></div>
+        <div class="card static"><div class="t">为谁判断</div><div class="in"><p>专家愿意钻研，尝鲜者愿意试用；主流用户首先想把事情办成。主流程以主流用户为准，不用专家的习惯衡量所有人。</p></div></div>
+        <div class="card static"><div class="t">怎样才算</div><div class="in"><p>观察用户在什么环境里做什么、哪里卡住。用「环境—角色—情节」描述目标体验；赶时间或受干扰时，用户仍能把事办成且知道结果。</p></div></div>
+      </div>
+      <div class="col">
+        <div class="col-head"><b>为什么需要简单</b><span>简单的价值</span></div>
+        <div class="card static"><div class="t">对用户</div><div class="in"><p>少学、少选、少错。把注意力留给任务，而不是先弄懂界面；保住真正有用的选择，不把控制权也删掉。</p></div></div>
+        <div class="card static"><div class="t">对产品</div><div class="in"><p>功能越堆越多，接口、状态和相互影响就越难维护。聚焦核心体验，让产品更容易维护、改进和持续演进。</p></div></div>
+        <div class="card static"><div class="t">价值怎么验</div><div class="in"><p>看整项任务，而不是数一页里少了什么。若只是把麻烦挪到别处，用户没有省力，就不算简化。</p></div></div>
+      </div>
+      <div class="col">
+        <div class="col-head"><b>怎么做到简单</b><span>四种并列策略</span></div>
+        <details class="card">
+          <summary><span class="t">删除</span><span class="g">不值得保留，就去掉。</span></summary>
+          <div class="in"><ul>
+            <li><strong>先给功能排优先级：</strong>列出核心任务必须用到的能力，再删不成熟、价值低或容易导致误操作的功能。低频但必要，不因频率低就删。</li>
+            <li><strong>用默认值替用户少做一次决定：</strong>把最适合多数人的选项设为默认；没有实际收益的选项直接不提供。</li>
+            <li><strong>删视觉噪音和多余文字：</strong>删不传递信息的装饰；句子只留行动所需的信息，对话框只在有必要时出现。</li>
+            <li><strong>砍掉时间：</strong>沿主任务走一遍，去掉无意义的步骤、确认和等待。保留会影响判断的反馈，避免删过头。</li>
+          </ul></div>
+        </details>
+        <details class="card">
+          <summary><span class="t">组织</span><span class="g">需要保留但难找，就重新安排。</span></summary>
+          <div class="in"><ul>
+            <li><strong>围绕行为分块：</strong>把完成同一件事会用到的功能放在一起；分组边界要清晰，不照搬公司内部的分类。</li>
+            <li><strong>按用户查找时已知的线索排序：</strong>知道名称时可按字母，找常用项时可按热门程度，找历史记录时可按时间。</li>
+            <li><strong>用版面体现关系：</strong>用网格对齐相关内容，用大小、位置、层级和色标表现主次；用熟悉的布局帮人找到参照物。</li>
+            <li><strong>顺着用户的预期路径放入口：</strong>放在用户自然会先去找的地方。让人能通过分组浏览，也能在知道关键词时直接搜索。</li>
+          </ul></div>
+        </details>
+        <details class="card">
+          <summary><span class="t">隐藏</span><span class="g">需要保留但不是现在，就按时机呈现。</span></summary>
+          <div class="in"><ul>
+            <li><strong>低频但必要的功能放在次级入口：</strong>主界面先留常用项；为高级功能留明确、稳定的入口。</li>
+            <li><strong>渐进展示：</strong>先给概要或基本操作，用户需要更深入时再展开细节。<strong>阶段展示：</strong>多步任务只显示当前阶段需要的内容。</li>
+            <li><strong>适时出现：</strong>只有当某项操作与当前对象或状态相关时，才显示对应控件。</li>
+            <li><strong>允许定制，保留线索：</strong>可由用户自定义，也可按情境自动调整；无论哪种，都要提示隐藏项在哪里，避免需要时找不到。</li>
+          </ul></div>
+        </details>
+        <details class="card">
+          <summary><span class="t">转移</span><span class="g">事情必须做，就交给更合适的一方。</span></summary>
+          <div class="in"><ul>
+            <li><strong>在设备之间转移：</strong>把常用操作留在手边，把复杂操作放到更适合承载它的设备。例如遥控器保留常用按键，复杂设置移到电视屏幕。</li>
+            <li><strong>把规则和核对交给系统：</strong>让银行客户从系统列出的可用账单中选择，而不是要求用户自己猜对日期范围。</li>
+            <li><strong>把判断和创造留给用户：</strong>像菜刀或钢琴一样，提供可自由组合的工具，不把所有人的做法锁死在一种流程里。</li>
+            <li><strong>控制提醒与打断：</strong>把决定留给用户，不等于把每次核对和确认都推给用户；只有值得打断时才主动提醒。</li>
+          </ul></div>
+        </details>
+      </div>
     </div>
   </figure>
   <details class="source"><summary>参考来源</summary><p><a href="https://weread.qq.com/web/reader/7e2323f0715c01677e2cdbf">微信读书</a><a href="https://www.sanmin.com.tw/product/index/006856783">第 2 版目录</a><a href="https://uxpod.com/episodes/simple-and-usable-an-interview-with-giles-colborne.html">作者访谈</a></p></details>
-  <noscript>开启 JavaScript 可展开三个模块。</noscript>
 </main>
 <script>
 'use strict';
 if (window.frameElement) document.documentElement.classList.add('embedded');
-const modules = [...document.querySelectorAll('#knowledge-map > .module')];
-function setOpen(button, open) {
-  button.setAttribute('aria-expanded', String(open));
-  document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
-  button.querySelector('.toggle').textContent = open ? '−' : '+';
-}
-for (const button of modules) {
-  button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') === 'false';
-    for (const other of modules) setOpen(other, open && other === button);
-  });
-}
+const cards = [...document.querySelectorAll('details.card')];
+window.addEventListener('beforeprint', () => cards.forEach(d => { d.open = true; }));
 </script>
 </body>
 </html>
