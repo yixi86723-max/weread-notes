@@ -15,17 +15,15 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
 .module{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 8px;padding:12px 14px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.module:hover,.module[aria-expanded="true"]{background:var(--soft)}.module[aria-expanded="true"] .module-title{color:var(--link)}.module-title{font-size:clamp(16px,2.2vw,19px);font-weight:800;line-height:1.45}.module-summary{grid-column:1/-1;color:var(--muted);font-size:14px}.toggle{display:grid;place-items:center;min-width:24px;height:26px;font-size:22px;color:var(--link);line-height:1}
 .branch{grid-column:1/-1;grid-row:2;margin-top:8px;padding:4px 14px 2px}.branch h3{font-size:18px;margin:0 0 4px}.branch dl{margin:0}.branch dl>div{padding:9px 0;display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,4fr);gap:4px 14px}.branch dt{font-weight:700}.branch dd{margin:0}.branch dd,.branch li{font-size:15px;max-width:70ch}
 .strategy-list{margin-top:4px}.strategy summary{display:grid;grid-template-columns:4em minmax(0,1fr) 24px;align-items:center;gap:8px;min-height:46px;padding:6px 0;cursor:pointer;list-style:none}.strategy summary::-webkit-details-marker{display:none}.strategy summary::after{content:"+";color:var(--link);font-size:20px;text-align:center;line-height:1}.strategy[open] summary::after{content:"−"}.strategy summary:hover,.strategy[open] summary{color:var(--link)}.strategy summary span{color:var(--muted);font-size:14px}.strategy ul{padding-left:1.4em;margin:0 0 10px 4.1em}.strategy li+li{margin-top:4px}
-.chart{margin:26px 0 0}.chart figcaption{margin:0 0 12px;font-size:14px;color:var(--ink);font-weight:700}.chart figcaption small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}.quads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.quad{padding:14px 16px;background:var(--soft);border-radius:6px}.quad b{display:block;font-size:15px;color:var(--link)}.quad p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}.quad .q{color:var(--ink);font-size:13.5px;margin-top:6px}
-@media(max-width:640px){.quads{grid-template-columns:1fr}}
-figcaption{margin-top:14px;color:var(--muted);font-size:13px}.source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}.source a{display:inline-block;margin-right:8px}
+.source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}.source a{display:inline-block;margin-right:8px}
 @media(max-width:640px){.book{margin-bottom:16px}.map{display:block;margin-top:10px}.module{width:100%;margin-top:4px;padding:10px 12px}.module:first-child{margin-top:0}.branch{margin-top:4px;padding:2px 12px}.branch dl>div{grid-template-columns:1fr;gap:2px}.strategy summary{grid-template-columns:3em minmax(0,1fr) 20px;gap:5px}.strategy ul{margin-left:1.5em}.source{margin-top:14px}}
-@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.toggle,figcaption{display:none}.module,.strategy{break-inside:avoid}}
+@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.toggle{display:none}.module,.strategy{break-inside:avoid}}
 </style>
 </head>
 <body>
 <main>
   <header class="book"><h1>简约至上</h1><p>交互式设计四策略（第 2 版）／ 贾尔斯·科尔伯恩</p></header>
-  <figure aria-labelledby="thesis" aria-describedby="map-note">
+  <figure aria-labelledby="thesis">
     <div class="root"><p>全书核心</p><h2 id="thesis">简约不是做得更少，而是让用户更容易把重要的事做成。</h2></div>
     <div class="map" id="knowledge-map">
       <button class="module" type="button" id="what" aria-controls="what-detail" aria-expanded="false">
@@ -97,16 +95,6 @@ figcaption{margin-top:14px;color:var(--muted);font-size:13px}.source{margin-top:
           </details>
         </div>
       </section>
-    </div>
-    <figcaption id="map-note">点开任一模块，看它下面讲了什么。</figcaption>
-  </figure>
-  <figure class="chart" aria-label="四策略选择示意：按功能的处境选策略">
-    <figcaption>拿到一个功能，先问它的处境<small>四种处境对应四条策略——这是选择顺序的示意，不是流程步骤。</small></figcaption>
-    <div class="quads">
-      <div class="quad"><b>删除</b><p class="q">不值得保留？</p><p>价值低、易误操作 → 去掉。</p></div>
-      <div class="quad"><b>组织</b><p class="q">该留，但难找？</p><p>围绕行为分块、按线索排序。</p></div>
-      <div class="quad"><b>隐藏</b><p class="q">该留，但不是现在用？</p><p>次级入口、渐进展示、适时出现。</p></div>
-      <div class="quad"><b>转移</b><p class="q">必须做，但不该用户做？</p><p>交给系统或更合适的设备。</p></div>
     </div>
   </figure>
   <details class="source"><summary>参考来源</summary><p><a href="https://weread.qq.com/web/reader/7e2323f0715c01677e2cdbf">微信读书</a><a href="https://www.sanmin.com.tw/product/index/006856783">第 2 版目录</a><a href="https://uxpod.com/episodes/simple-and-usable-an-interview-with-giles-colborne.html">作者访谈</a></p></details>
