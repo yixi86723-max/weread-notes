@@ -14,6 +14,7 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
 .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:14px}
 .module{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 8px;padding:12px 14px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.module:hover,.module[aria-expanded="true"]{background:var(--soft)}.module[aria-expanded="true"] .module-title{color:var(--link)}.module-title{font-size:clamp(16px,2.2vw,19px);font-weight:800;line-height:1.45}.module-summary{grid-column:1/-1;color:var(--muted);font-size:14px}.toggle{display:grid;place-items:center;min-width:24px;height:26px;font-size:22px;color:var(--link);line-height:1}
 .branch{grid-column:1/-1;grid-row:2;margin-top:8px;padding:4px 14px 2px}.branch h3{font-size:18px;margin:0 0 4px}.branch h4{font-size:16px;margin:16px 0 0}.branch p{margin:4px 0 8px}.branch dl{margin:0}.branch dl>div{padding:8px 0;display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,4fr);gap:4px 14px}.branch dt{font-weight:700}.branch dd{margin:0}.branch dd,.branch li,.branch p{font-size:15px;max-width:74ch}
+@media(width > 640px){.branch .hear>div{grid-template-columns:3rem minmax(0,1fr);column-gap:10px}.branch .animals>div{grid-template-columns:7.5rem minmax(0,1fr);column-gap:10px}}
 .reflection{margin-top:6px}.reflection summary{cursor:pointer;color:var(--link);width:fit-content}.reflection ul{margin:7px 0 0;padding-left:1.35em}.reflection li+li{margin-top:4px}
 .source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}
 @media(max-width:640px){.book{margin-bottom:16px}.map{display:block;margin-top:10px}.module{width:100%;margin-top:4px;padding:10px 12px}.module:first-child{margin-top:0}.branch{margin-top:4px;padding:2px 12px}.branch dl>div{grid-template-columns:1fr;gap:2px}.source{margin-top:14px}}
@@ -43,7 +44,7 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
         <h3>让双方还能围绕问题谈下去</h3>
         <p>这是本书的重点。亲和不是讨好，也不要求观点一致。HEAR 和动物模型服务于同一个目标，可以同时使用，不是先后两步。</p>
         <h4>HEAR 四原则：怎样对待对方</h4>
-        <dl>
+        <dl class="hear">
           <div><dt>诚实</dt><dd>直接说事实、需求和界限，不靠暗示、欺骗或威胁。坦率不等于刻薄。</dd></div>
           <div><dt>共情</dt><dd>了解对方为什么这么看、在乎什么。理解不等于赞同。</dd></div>
           <div><dt>自主</dt><dd>在真实的边界内给对方选择，不把自己的方案硬塞给对方。</dd></div>
@@ -63,7 +64,7 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
         </dl>
         <h4>动物模型：互动变化时，怎样调整自己的回应</h4>
         <p>看的是双方此刻的行为，不是给谁贴性格标签。先留意自己惯用的回应，再看对方的行为，选能让谈话回到目标的做法。</p>
-        <dl>
+        <dl class="animals">
           <div><dt>权力轴</dt><dd><strong>狮子：</strong>接过主导、给出指导，过头会变成控制。<br><strong>老鼠：</strong>让出话轮、耐心倾听，过头会变成盲从。</dd></div>
           <div><dt>亲密轴</dt><dd><strong>霸王龙：</strong>直接指出分歧或界限，过头会变成攻击。<br><strong>猴子：</strong>示好、找合作空间，过头会变成讨好或没边界。</dd></div>
           <div><dt>怎么配合 HEAR</dt><dd>对方指责时，可以用正面霸王龙明确表示不同意，但仍用诚实说具体事实、用反馈核对顾虑，不回骂。对方若缓和下来，就不必坚持对峙，转回讨论怎么补救。</dd></div>

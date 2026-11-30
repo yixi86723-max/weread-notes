@@ -37,7 +37,7 @@ window.BOOKS = [
     tags: ['沟通表达', 'HEAR', '动物模型'],
     cover: 'assets/cover-38624739.jpg',
     note: 'rapport.html',
-    updatedAt: '2026-11-30 20:58',
+    updatedAt: '2026-11-30 21:53',
     weread: 'https://weread.qq.com/web/reader/23f32bc0724d5de323f52ee',
     intro: '面对有分歧、容易陷入对抗的谈话，怎样让双方还能围绕问题谈下去？两位作者以艰难对话为例，介绍建立亲和关系的 HEAR 四原则，以及用来辨认互动方式、调整自身回应的动物模型。'
   }
