@@ -14,11 +14,36 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
 .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:14px}
 .module{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 8px;padding:12px 14px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.module:hover,.module[aria-expanded="true"]{background:var(--soft)}.module[aria-expanded="true"] .module-title{color:var(--link)}.module-title{font-size:clamp(16px,2.2vw,19px);font-weight:800;line-height:1.45}.module-summary{grid-column:1/-1;color:var(--muted);font-size:14px}.toggle{display:grid;place-items:center;min-width:24px;height:26px;font-size:22px;color:var(--link);line-height:1}
 .branch{grid-column:1/-1;grid-row:2;margin-top:8px;padding:4px 14px 2px}.branch h3{font-size:18px;margin:0 0 4px}.branch dl{margin:0}.branch dl>div{padding:9px 0;display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,4fr);gap:4px 14px}.branch dt{font-weight:700}.branch dd{margin:0}.branch dd,.branch li{font-size:15px;max-width:74ch}
-.strategy-list{margin-top:4px}.strategy summary{display:grid;grid-template-columns:10.5em minmax(0,1fr) 24px;align-items:center;gap:10px;min-height:46px;padding:6px 0;cursor:pointer;list-style:none}.strategy summary::-webkit-details-marker{display:none}.strategy summary::after{content:"+";color:var(--link);font-size:20px;text-align:center;line-height:1}.strategy[open] summary::after{content:"−"}.strategy summary:hover,.strategy[open] summary{color:var(--link)}.strategy summary em{font-style:normal;color:var(--link);font-weight:800;font-variant-numeric:tabular-nums;margin-right:.55em}.strategy summary span{color:var(--muted);font-size:14px}.strategy .body{padding:2px 0 12px calc(10.5em + 10px)}.strategy ul{padding-left:1.4em;margin:0}.strategy li+li{margin-top:4px}
-.errs{margin:0}.errs>div{display:grid;grid-template-columns:minmax(6.5em,8.5em) minmax(0,1fr);gap:3px 16px;padding:8px 0}.errs dt{font-weight:700;font-size:14.5px;line-height:1.6}.errs dd{margin:0;font-size:14px;line-height:1.65;max-width:78ch}.errs dd span{display:block}.errs .fix{color:var(--link)}.errs .fix::before{content:"应对 ";color:var(--muted);font-size:12.5px;margin-right:4px}
-.source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}.source a{display:inline-block;margin-right:8px}
-@media(max-width:640px){.book{margin-bottom:16px}.map{display:block;margin-top:10px}.module{width:100%;margin-top:4px;padding:10px 12px}.module:first-child{margin-top:0}.branch{margin-top:4px;padding:2px 12px}.branch dl>div{grid-template-columns:1fr;gap:2px}.strategy summary{grid-template-columns:minmax(0,auto) minmax(0,1fr) 20px;gap:6px}.strategy summary span{grid-column:1/-1}.strategy .body{padding-left:0}.errs>div{grid-template-columns:1fr;gap:2px}.source{margin-top:14px}}
-@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.toggle{display:none}.module,.strategy,.errs>div{break-inside:avoid}}
+.strategy-list{margin-top:4px}.strategy{--label-width:10.5em;--summary-gap:10px}.strategy > summary{display:grid;grid-template-columns:var(--label-width) minmax(0,1fr) 24px;align-items:center;gap:var(--summary-gap);min-height:46px;padding:6px 0;cursor:pointer;list-style:none}.strategy > summary::-webkit-details-marker{display:none}.strategy > summary::after{content:"+";color:var(--link);font-size:20px;text-align:center;line-height:1}.strategy[open] > summary::after{content:"−"}.strategy > summary:hover,.strategy[open] > summary{color:var(--link)}.strategy > summary em{font-style:normal;color:var(--link);font-weight:800;font-variant-numeric:tabular-nums;margin-right:.55em}.strategy > summary span{color:var(--muted);font-size:14px}.strategy ul{padding-left:1.4em;margin:0}.strategy li+li{margin-top:4px}
+.strategy > summary .error-root{color:var(--link)}
+.strategy .body,.strategy .table-body{padding:2px 0 12px}
+.strategy .judgment-list{--bullet-indent:1.4rem;padding-inline-start:var(--bullet-indent)}
+.judgment-list > li:has(> .judgment-topic){max-width:none}
+.judgment-topic > summary{display:grid;grid-template-columns:auto minmax(0,1fr) 24px;align-items:center;column-gap:10px;cursor:pointer;list-style:none}
+.judgment-topic > summary::-webkit-details-marker{display:none}
+.judgment-toggle{text-align:center;color:var(--link);font-size:20px;line-height:1}
+.judgment-toggle::before{content:"+"}.judgment-topic[open] .judgment-toggle::before{content:"−"}
+.judgment-topic > .strategy-table{margin:4px 0 8px;margin-inline-start:calc(-1 * var(--bullet-indent));width:calc(100% + var(--bullet-indent))}
+@media(width > 640px){.strategy .body,.strategy .table-body{padding-left:calc(var(--label-width) + var(--summary-gap))}}
+.module-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.module-table th,.module-table td{padding:8px 12px;vertical-align:top}
+.module-table thead{background:var(--soft);color:var(--link)}
+.module-table tbody tr+tr{border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}
+.module-table th:first-child{width:23%}
+.module-table thead th:nth-child(2){width:33%}
+.module-table tbody td:last-child{color:var(--link)}
+.strategy-table thead th:first-child{width:15%}
+.strategy-table thead th:nth-child(2){width:26%}
+.strategy-table tbody th{width:auto}
+.strategy-table th[scope="rowgroup"]{color:var(--link)}
+.strategy-table tbody td:last-child{color:var(--ink)}
+.strategy-table tbody + tbody{border-top:1px solid color-mix(in srgb,var(--muted) 32%,transparent)}
+.judgment-topic .strategy-table thead th:first-child,.persuasion-table thead th:first-child{width:32%}
+.judgment-topic .strategy-table thead th:nth-child(2),.persuasion-table thead th:nth-child(2){width:auto}
+.insight{margin:18px 0 0;text-align:left}.insight h2{margin:0;font-weight:inherit}.insight blockquote{margin:4px 0 0}
+.source,.insight h2{font-size:13px;color:var(--muted)}.source{margin-top:18px}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}.source a{display:inline-block;margin-right:8px}
+@media(max-width:640px){.book{margin-bottom:16px}.map{display:block;margin-top:10px}.module{width:100%;margin-top:4px;padding:10px 12px}.module:first-child{margin-top:0}.branch{margin-top:4px;padding:2px 12px}.branch dl>div{grid-template-columns:1fr;gap:2px}.strategy > summary{grid-template-columns:minmax(0,auto) minmax(0,1fr) 20px;gap:6px}.strategy > summary span{grid-column:1/-1}.strategy .body{padding-left:0}.source{margin-top:14px}}
+@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.toggle{display:none}.module,.strategy,.module-table tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -29,7 +54,7 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
     <div class="map" id="knowledge-map">
       <button class="module" type="button" id="background" aria-controls="background-detail" aria-expanded="false">
         <span class="module-title">基础概念</span><span class="toggle" aria-hidden="true">+</span>
-        <span class="module-summary">思考靠什么成立：七个基础概念（第 1–7 章）。</span>
+        <span class="module-summary">思考靠什么成立：七个基础概念。</span>
       </button>
       <section class="branch" id="background-detail" aria-labelledby="background" hidden>
         <h3>七个基础概念</h3>
@@ -45,63 +70,83 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
       </section>
       <button class="module" type="button" id="errors" aria-controls="errors-detail" aria-expanded="false">
         <span class="module-title">易犯的错误</span><span class="toggle" aria-hidden="true">+</span>
-        <span class="module-summary">思考在哪失灵：一个根源＋四类错误＋组合（第 8–13 章）。</span>
+        <span class="module-summary">思考在哪失灵：一个根源＋四类错误＋组合。</span>
       </button>
       <section class="branch" id="errors-detail" aria-labelledby="errors" hidden>
         <h3>一个根源，四类错误，一种组合</h3>
         <div class="strategy-list">
           <details class="strategy">
-            <summary><strong>「我的更好」</strong><span>总根源：把自己的观点、东西、群体默认成更好的。</span></summary>
+            <summary><strong class="error-root">我的更好</strong><span>总根源：把自己的观点、东西、群体默认成更好的。</span></summary>
             <div class="body"><ul>
               <li><strong>表现：</strong>站队式简化、以偏概全、双重标准、刻板印象；后面四类错误几乎都从这里长出来。</li>
               <li><strong>应对：</strong>察觉信号——情绪上头、只想听顺耳的话时，先停一步再判断。</li>
             </ul></div>
           </details>
           <details class="strategy">
-            <summary><strong>立场的错误</strong><span>还没开始想，站的位置就已经歪了。</span></summary>
-            <div class="body"><dl class="errs">
-              <div><dt>无根据假定</dt><dd><span>把没验证的前提当成理所当然。</span><span class="fix">把前提挑出来问：这真是事实，还是我默认它成立？</span></dd></div>
-              <div><dt>要么-要么</dt><dd><span>把有中间地带的事说成只有两个极端。</span><span class="fix">问：除了这两个，还有别的选项吗？</span></dd></div>
-              <div><dt>无理由的好恶</dt><dd><span>只凭喜欢/讨厌下判断，给不出理由。</span><span class="fix">区分「我不喜欢」和「它不对」，判断另找根据。</span></dd></div>
-              <div><dt>盲目从众</dt><dd><span>因为大家都信所以信。</span><span class="fix">人多不构成证据，回到证据本身。</span></dd></div>
-              <div><dt>无知</dt><dd><span>不查就信，不知道自己不知道。</span><span class="fix">下判断前先查：我了解这个议题的基本事实吗？</span></dd></div>
-              <div><dt>绝对主义</dt><dd><span>认为规则必须无例外、答案必须唯一。</span><span class="fix">承认例外和灰度，规则允许有边界条件。</span></dd></div>
-              <div><dt>相对主义</dt><dd><span>认为一切观点都对、无客观对错。</span><span class="fix">观点可以不同，但受事实约束，用证据分对错。</span></dd></div>
-              <div><dt>支持/反对变化的偏见</dt><dd><span>一听「新的」就拥护，或一听「改」就抵触。</span><span class="fix">新旧本身不是理由，比较变化前后的实际利弊。</span></dd></div>
-            </dl></div>
+            <summary><strong id="error-stance">立场的错误</strong><span>还没开始想，站的位置就已经歪了。</span></summary>
+            <div class="table-body">
+              <table class="module-table" aria-labelledby="error-stance">
+                <thead><tr><th scope="col">错误</th><th scope="col">是什么</th><th scope="col">如何应对</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">无根据假定</th><td>把没验证的前提当成理所当然。</td><td>把前提挑出来问：这真是事实，还是我默认它成立？</td></tr>
+                <tr><th scope="row">要么-要么</th><td>把有中间地带的事说成只有两个极端。</td><td>问：除了这两个，还有别的选项吗？</td></tr>
+                <tr><th scope="row">无理由的好恶</th><td>只凭喜欢/讨厌下判断，给不出理由。</td><td>区分「我不喜欢」和「它不对」，判断另找根据。</td></tr>
+                <tr><th scope="row">盲目从众</th><td>因为大家都信所以信。</td><td>人多不构成证据，回到证据本身。</td></tr>
+                <tr><th scope="row">无知</th><td>不查就信，不知道自己不知道。</td><td>下判断前先查：我了解这个议题的基本事实吗？</td></tr>
+                <tr><th scope="row">绝对主义</th><td>认为规则必须无例外、答案必须唯一。</td><td>承认例外和灰度，规则允许有边界条件。</td></tr>
+                <tr><th scope="row">相对主义</th><td>认为一切观点都对、无客观对错。</td><td>观点可以不同，但受事实约束，用证据分对错。</td></tr>
+                <tr><th scope="row">支持/反对变化的偏见</th><td>一听「新的」就拥护，或一听「改」就抵触。</td><td>新旧本身不是理由，比较变化前后的实际利弊。</td></tr>
+                </tbody>
+              </table>
+            </div>
           </details>
           <details class="strategy">
-            <summary><strong>程序错误</strong><span>处理证据、做推理的过程出了错。</span></summary>
-            <div class="body"><dl class="errs">
-              <div><dt>偏颇的证据</dt><dd><span>只收集支持自己立场的证据。</span><span class="fix">主动找反面证据，两边都摆出来再权衡。</span></dd></div>
-              <div><dt>双重标准</dt><dd><span>对己方证据宽、对对方证据严。</span><span class="fix">用同一把尺子量双方：换边还接受吗？</span></dd></div>
-              <div><dt>草率结论</dt><dd><span>证据不够就下判断。</span><span class="fix">问证据够不够；不够就悬置，不硬判。</span></dd></div>
-              <div><dt>过度概括/刻板印象</dt><dd><span>拿少数样本断言全体。</span><span class="fix">查样本量和代表性；对群体断言保持怀疑。</span></dd></div>
-              <div><dt>事后归因</dt><dd><span>先后发生当成因果关系。</span><span class="fix">排除巧合和共同原因，找机制或对照。</span></dd></div>
-              <div><dt>歪曲事实</dt><dd><span>夸大、缩小或选择性呈现事实。</span><span class="fix">回到原始出处核对，别用转述代替事实。</span></dd></div>
-            </dl></div>
+            <summary><strong id="error-procedure">程序错误</strong><span>处理证据、做推理的过程出了错。</span></summary>
+            <div class="table-body">
+              <table class="module-table" aria-labelledby="error-procedure">
+                <thead><tr><th scope="col">错误</th><th scope="col">是什么</th><th scope="col">如何应对</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">偏颇的证据</th><td>只收集支持自己立场的证据。</td><td>主动找反面证据，两边都摆出来再权衡。</td></tr>
+                <tr><th scope="row">双重标准</th><td>对己方证据宽、对对方证据严。</td><td>用同一把尺子量双方：换边还接受吗？</td></tr>
+                <tr><th scope="row">草率结论</th><td>证据不够就下判断。</td><td>问证据够不够；不够就悬置，不硬判。</td></tr>
+                <tr><th scope="row">过度概括/刻板印象</th><td>拿少数样本断言全体。</td><td>查样本量和代表性；对群体断言保持怀疑。</td></tr>
+                <tr><th scope="row">事后归因</th><td>先后发生当成因果关系。</td><td>排除巧合和共同原因，找机制或对照。</td></tr>
+                <tr><th scope="row">歪曲事实</th><td>夸大、缩小或选择性呈现事实。</td><td>回到原始出处核对，别用转述代替事实。</td></tr>
+                </tbody>
+              </table>
+            </div>
           </details>
           <details class="strategy">
-            <summary><strong>表达的错误</strong><span>说出来的话在逻辑上坏了。</span></summary>
-            <div class="body"><dl class="errs">
-              <div><dt>自相矛盾</dt><dd><span>同一论述里前后说法冲突。</span><span class="fix">把自己的主张放一起对照，冲突处必须放弃一边。</span></dd></div>
-              <div><dt>循环论证</dt><dd><span>用结论本身当证据。</span><span class="fix">检查前提是否独立于结论、可单独验证。</span></dd></div>
-              <div><dt>无意义陈述</dt><dd><span>话说得漂亮但无法检验、没有信息。</span><span class="fix">问：这句怎样才算被证实或证伪？说不出就删。</span></dd></div>
-              <div><dt>误信权威</dt><dd><span>拿非本领域或不可靠的权威当证据。</span><span class="fix">查权威是否本行、有无利益相关、学界共识如何。</span></dd></div>
-              <div><dt>错误类比</dt><dd><span>拿表面相似但关键处不同的事物类推。</span><span class="fix">列出类比双方的关键差异，差异致命就弃用。</span></dd></div>
-              <div><dt>不当比较</dt><dd><span>拿不可比的对象或口径做比较。</span><span class="fix">对齐口径、基线和条件再比。</span></dd></div>
-            </dl></div>
+            <summary><strong id="error-expression">表达的错误</strong><span>说出来的话在逻辑上坏了。</span></summary>
+            <div class="table-body">
+              <table class="module-table" aria-labelledby="error-expression">
+                <thead><tr><th scope="col">错误</th><th scope="col">是什么</th><th scope="col">如何应对</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">自相矛盾</th><td>同一论述里前后说法冲突。</td><td>把自己的主张放一起对照，冲突处必须放弃一边。</td></tr>
+                <tr><th scope="row">循环论证</th><td>用结论本身当证据。</td><td>检查前提是否独立于结论、可单独验证。</td></tr>
+                <tr><th scope="row">无意义陈述</th><td>话说得漂亮但无法检验、没有信息。</td><td>问：这句怎样才算被证实或证伪？说不出就删。</td></tr>
+                <tr><th scope="row">误信权威</th><td>拿非本领域或不可靠的权威当证据。</td><td>查权威是否本行、有无利益相关、学界共识如何。</td></tr>
+                <tr><th scope="row">错误类比</th><td>拿表面相似但关键处不同的事物类推。</td><td>列出类比双方的关键差异，差异致命就弃用。</td></tr>
+                <tr><th scope="row">不当比较</th><td>拿不可比的对象或口径做比较。</td><td>对齐口径、基线和条件再比。</td></tr>
+                </tbody>
+              </table>
+            </div>
           </details>
           <details class="strategy">
-            <summary><strong>反应的错误</strong><span>观点被质疑后，用护短代替回应。</span></summary>
-            <div class="body"><dl class="errs">
-              <div><dt>自动拒绝</dt><dd><span>不听完、不检验就驳回批评。</span><span class="fix">先完整听完并复述对方观点，再回应。</span></dd></div>
-              <div><dt>转移话题</dt><dd><span>被问到痛处就扯别的。</span><span class="fix">盯住原问题：这回答的是刚才那个问题吗？</span></dd></div>
-              <div><dt>转移举证责任</dt><dd><span>让质疑者证明「你错了」。</span><span class="fix">谁主张谁举证，提出断言的人先给根据。</span></dd></div>
-              <div><dt>稻草人</dt><dd><span>歪曲对方观点，再攻击那个歪曲版。</span><span class="fix">攻击前先向对方确认：你是这个意思吗？</span></dd></div>
-              <div><dt>诉诸人身</dt><dd><span>攻击提出者本人而非观点。</span><span class="fix">把人和观点分开：动机再差，观点仍按证据评。</span></dd></div>
-              <div><dt>攻击批评者</dt><dd><span>用批评者的瑕疵否定批评本身。</span><span class="fix">批评的对错独立于批评者是谁。</span></dd></div>
-            </dl></div>
+            <summary><strong id="error-reaction">反应的错误</strong><span>观点被质疑后，用护短代替回应。</span></summary>
+            <div class="table-body">
+              <table class="module-table" aria-labelledby="error-reaction">
+                <thead><tr><th scope="col">错误</th><th scope="col">是什么</th><th scope="col">如何应对</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">自动拒绝</th><td>不听完、不检验就驳回批评。</td><td>先完整听完并复述对方观点，再回应。</td></tr>
+                <tr><th scope="row">转移话题</th><td>被问到痛处就扯别的。</td><td>盯住原问题：这回答的是刚才那个问题吗？</td></tr>
+                <tr><th scope="row">转移举证责任</th><td>让质疑者证明「你错了」。</td><td>谁主张谁举证，提出断言的人先给根据。</td></tr>
+                <tr><th scope="row">稻草人</th><td>歪曲对方观点，再攻击那个歪曲版。</td><td>攻击前先向对方确认：你是这个意思吗？</td></tr>
+                <tr><th scope="row">诉诸人身</th><td>攻击提出者本人而非观点。</td><td>把人和观点分开：动机再差，观点仍按证据评。</td></tr>
+                <tr><th scope="row">攻击批评者</th><td>用批评者的瑕疵否定批评本身。</td><td>批评的对错独立于批评者是谁。</td></tr>
+                </tbody>
+              </table>
+            </div>
           </details>
           <details class="strategy">
             <summary><strong>错误组合</strong><span>现实中的错误极少单独出现，常是几个叠在一起。</span></summary>
@@ -114,7 +159,7 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
       </section>
       <button class="module" type="button" id="strategy" aria-controls="strategy-detail" aria-expanded="false">
         <span class="module-title">策略</span><span class="toggle" aria-hidden="true">+</span>
-        <span class="module-summary">怎么做：六步，从自知到说服（第 14–19 章）。</span>
+        <span class="module-summary">怎么做：六步，从自知到说服。</span>
       </button>
       <section class="branch" id="strategy-detail" aria-labelledby="strategy" hidden>
         <h3>六步策略</h3>
@@ -128,12 +173,21 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
             </ul></div>
           </details>
           <details class="strategy">
-            <summary><strong>敏锐地观察</strong><span>收集判断的原料。</span></summary>
-            <div class="body"><ul>
-              <li><strong>观察人：</strong>说了什么、没说什么、语气和迟疑透露什么。</li>
-              <li><strong>观察己：</strong>留意自己注意力的偏向——只看见了想看的吗。</li>
-              <li><strong>记录分离：</strong>观察（看到的）和解读（我认为的）分开写，防污染。</li>
-            </ul></div>
+            <summary><strong id="strategy-observe">敏锐地观察</strong><span>知道观察什么，也练习怎样集中注意力。</span></summary>
+            <div class="table-body">
+              <table class="module-table strategy-table" aria-labelledby="strategy-observe">
+                <thead><tr><th scope="col">分组</th><th scope="col">要点</th><th scope="col">具体做法</th></tr></thead>
+                <tbody>
+                  <tr><th scope="rowgroup" rowspan="2">观察什么</th><th scope="row">观察人</th><td>说了什么、没说什么、语气和迟疑透露什么。</td></tr>
+                  <tr><th scope="row">观察己</th><td>留意自己注意力的偏向：我只看见了想看的吗？</td></tr>
+                </tbody>
+                <tbody>
+                  <tr><th scope="rowgroup" rowspan="3">怎么练习</th><th scope="row">用五感把注意力拉回当下</th><td>发现头脑开始漫无目的地游荡时，把注意力放回眼前。留意自己看到、听到、闻到、尝到或触到的细节。</td></tr>
+                  <tr><th scope="row">专心练习接收感官印象</th><td>选一个对象或场景，集中注意力观察一会儿，试着说出平时容易忽略的细节，先不急着解释。</td></tr>
+                  <tr><th scope="row">记录分离</th><td>把实际感知到的细节和自己对这些细节的解读分开写。</td></tr>
+                </tbody>
+              </table>
+            </div>
           </details>
           <details class="strategy">
             <summary><strong>选择一个议题</strong><span>把问题切到能想清楚的大小。</span></summary>
@@ -153,28 +207,78 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
             </ul></div>
           </details>
           <details class="strategy">
-            <summary><strong>形成判断</strong><span>从证据得出结论。</span></summary>
-            <div class="body"><ul>
-              <li><strong>权衡：</strong>证据强度和数量一起看，反面证据必须被处理。</li>
-              <li><strong>限定：</strong>结论不超过证据支持的范围，写清适用条件。</li>
-              <li><strong>悬置：</strong>证据不够就明说「暂时无法判断」，这也是合格的结论。</li>
-              <li><strong>可改：</strong>新证据出现时更新判断，不护旧结论。</li>
-            </ul></div>
+            <summary><strong id="strategy-judge">形成判断</strong><span>根据证据得出结论，并准确表达。</span></summary>
+            <div class="body">
+              <ul class="judgment-list">
+                <li><strong>权衡：</strong>证据强度和数量一起看，反面证据必须被处理。</li>
+                <li><strong>限定：</strong>结论不超过证据支持的范围，写清适用条件。</li>
+                <li><strong>悬置：</strong>证据不够就明说「暂时无法判断」，这也是合格的结论。</li>
+                <li><strong>可改：</strong>新证据出现时更新判断，不护旧结论。</li>
+                <li>
+                  <details class="judgment-topic">
+                    <summary id="judgment-distinguish"><strong>区分</strong><span class="judgment-desc">下结论前，先把六对被混在一起的东西拆开。</span><span class="judgment-toggle" aria-hidden="true"></span></summary>
+                    <table class="module-table strategy-table" aria-labelledby="judgment-distinguish">
+                      <thead><tr><th scope="col">要点</th><th scope="col">具体做法</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">把人和思想分开</th><td>对一个人的好恶，不决定这个人的观点是否成立。</td></tr>
+                        <tr><th scope="row">把说了什么和怎么说分开</th><td>说得流畅、自信，不等于内容有根据；表达笨拙也不等于观点有错。</td></tr>
+                        <tr><th scope="row">把相信的原因和事情的对错分开</th><td>弄清人们为什么这样认为之后，还要用证据判断他们所信的事情是否正确。</td></tr>
+                        <tr><th scope="row">把个人与群体或阶层分开</th><td>不凭一个人的表现推断整个群体，也不凭群体印象判断某个人。</td></tr>
+                        <tr><th scope="row">把偏好和判断分开</th><td>「我喜欢什么」可以由个人决定；「事实是不是这样」需要根据。</td></tr>
+                        <tr><th scope="row">把熟知与正确性分开</th><td>一个说法听得多、自己很熟悉，都不能证明它正确。</td></tr>
+                      </tbody>
+                    </table>
+                  </details>
+                </li>
+                <li>
+                  <details class="judgment-topic">
+                    <summary id="judgment-express"><strong>表达</strong><span class="judgment-desc">判断已经有了，怎样说得和证据相称。</span><span class="judgment-toggle" aria-hidden="true"></span></summary>
+                    <table class="module-table strategy-table" aria-labelledby="judgment-express">
+                      <thead><tr><th scope="col">要点</th><th scope="col">具体做法</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">力求平衡</th><td>交代支持和反对的证据，根据各自的分量表达结论，不必一律折中。</td></tr>
+                        <tr><th scope="row">处理可能性</th><td>证据还不足以断定一个说法正确时，说清它有多大可能，或在什么条件下可能成立。</td></tr>
+                        <tr><th scope="row">让主语适当具体</th><td>如果依据只涉及美国的两年制大学生，就说「今天美国的两年制大学生」，不要泛称「今天的大学生」。</td></tr>
+                        <tr><th scope="row">让谓语准确</th><td>「和平必须实现」比「和平应当实现」更强。按意思选用「必须」或「应当」。</td></tr>
+                        <tr><th scope="row">加上必要的限定语</th><td>交代结论适用的对象、条件、时间或程度。</td></tr>
+                        <tr><th scope="row">避免夸大</th><td>不要用「所有」「从来」「绝对」把结论说得比证据支持的更强。</td></tr>
+                      </tbody>
+                    </table>
+                  </details>
+                </li>
+              </ul>
+            </div>
           </details>
           <details class="strategy">
-            <summary><strong>说服他人</strong><span>让判断被理解和接受。</span></summary>
-            <div class="body"><ul>
-              <li><strong>从读者出发：</strong>用对方已有的认知和关心的点组织内容。</li>
-              <li><strong>预判反驳：</strong>把最强的反对意见写进来正面回应。</li>
-              <li><strong>诚实呈现：</strong>不利证据不隐瞒——诚实是说服力的地基。</li>
-              <li><strong>结构清楚：</strong>结论先行，根据跟上，让步和限定交代明白。</li>
-            </ul></div>
+            <summary><strong id="strategy-persuade">说服他人</strong><span>从共识出发，用站得住脚的论据说服对方。</span></summary>
+            <div class="table-body">
+              <table class="module-table strategy-table persuasion-table" aria-labelledby="strategy-persuade">
+                <thead><tr><th scope="col">指导原则</th><th scope="col">具体做法</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">尊重受众</th><td>即使不同意对方，也不贬低对方，不用居高临下的口气。</td></tr>
+                  <tr><th scope="row">理解对方的立场</th><td>先弄清对方怎么看这个问题，以及为什么这么看，再组织自己的论证。</td></tr>
+                  <tr><th scope="row">从双方的共识谈起</th><td>先说彼此都认可的事实、价值或目标，再谈分歧。</td></tr>
+                  <tr><th scope="row">采取积极的方式</th><td>把重心放在说明自己的主张有什么道理，而不是攻击对方的立场。<br>让读者看到替代性视角或行动路径，才能真正促成说服与行动。</td></tr>
+                  <tr><th scope="row">措辞尽量克制</th><td>能用较温和的措辞说明理由，就不必把话说满或把分歧说得更尖锐。</td></tr>
+                  <tr><th scope="row">承认反方有道理的地方</th><td>对方有说得对的地方就明确承认，不必为了维护自己的结论而全盘否定。</td></tr>
+                  <tr><th scope="row">不忽略相关事实</th><td>与问题有关的事实都要纳入考虑，包括对自己主张不利的事实。<br>忽视这些事实的诱惑是强烈的，尤其是当他人显然没有发现它们的时候。<br>论证的目的不是击败他人，而是通过观点的交流发现真理的全部复杂性。</td></tr>
+                  <tr><th scope="row">不要用论证压倒读者</th><td>挑选少数有分量的理由讲清楚，不靠数量压倒对方。<br>应当避免给人“我已穷尽一切证据、你只能接受”的印象；<br>应只挑选自己认为最相关、最有说服力的论据，并坦率说明这些论据的局限，让读者保持独立判断的空间</td></tr>
+                  <tr><th scope="row">聚焦最能说服对方的论据</th><td>根据这群听众或读者的关注点，重点展开最能让他们重新考虑的理由。</td></tr>
+                  <tr><th scope="row">只用自己认可的论据</th><td>即使一句话可能打动对方，如果自己认为它不可靠或不切题，就不要用。</td></tr>
+                  <tr><th scope="row">给对方时间重新考虑</th><td>不期待对方当场改变看法，给他们时间消化理由、重新判断。</td></tr>
+                </tbody>
+              </table>
+            </div>
           </details>
         </div>
       </section>
     </div>
   </figure>
-  <details class="source"><summary>参考来源</summary><p><a href="https://weread.qq.com/web/reader/92e32cb0811e7ab97g014cde">微信读书</a><a href="https://baike.baidu.com/item/%E8%B6%85%E8%B6%8A%E6%84%9F%E8%A7%89%EF%BC%9A%E6%89%B9%E5%88%A4%E6%80%A7%E6%80%9D%E8%80%83%E6%8C%87%E5%8D%97%EF%BC%88%E7%AC%AC%E4%B9%9D%E7%89%88%EF%BC%89/17553533">第九版目录</a></p></details>
+  <details class="source"><summary>参考来源</summary><p><a href="https://weread.qq.com/web/reader/92e32cb0811e7ab97g014cde">微信读书</a><a href="https://baike.baidu.com/item/%E8%B6%85%E8%B6%8A%E6%84%9F%E8%A7%89%EF%BC%9A%E6%89%B9%E5%88%A4%E6%80%A7%E6%80%9D%E8%80%83%E6%8C%87%E5%8D%97%EF%BC%88%E7%AC%AC%E4%B9%9D%E7%89%88%EF%BC%89/17553533">第九版目录</a><a href="https://deanramser.com/wp-content/uploads/2018/08/vr-ruggiero-beyond-feelings-9th-edition.pdf#page=228">英文第九版：说服他人指导原则（书页 215）</a></p></details>
+  <section class="insight" aria-labelledby="insight-title">
+    <h2 id="insight-title">深刻洞见</h2>
+    <blockquote>“没有一方是拥有全部真理”</blockquote>
+  </section>
   <noscript>开启 JavaScript 可展开三篇内容。</noscript>
 </main>
 <script>
