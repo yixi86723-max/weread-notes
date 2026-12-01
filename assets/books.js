@@ -11,6 +11,21 @@ window.TAXONOMY = [
   { name: '艺术设计', subs: ['绘画','摄影','音乐','设计','建筑','电影与戏剧','书法篆刻'] }
 ];
 window.BOOKS = [
+  {"id":"non-designers-design-book","title":"写给大家看的设计书（第4版）","author":"Robin Williams（罗宾·威廉姆斯）","translator":"苏金国、李盼等","publisher":"人民邮电出版社","category":"艺术设计","subcategory":"设计","tags":["平面设计","设计原则","色彩","排版"],"cover":"assets/cover-907758.jpg","note":"non-designers-design-book.html","updatedAt":"2026-12-01 16:10","weread":"https://weread.qq.com/web/reader/bd1326605dd9eebd18b21f1","intro":"从亲密性、对齐、重复、对比四条原则入手，讲解如何用色彩和字体建立层次，并通过名片、传单、简报、宣传册等实例练习组织版面。"},
+  {
+    id: 'cognition-awakening',
+    title: '认知觉醒：开启自我改变的原动力',
+    author: '周岭',
+    publisher: '人民邮电出版社',
+    category: '心理自助',
+    subcategory: '个人成长',
+    tags: ['认知升级', '自我改变', '学习方法'],
+    cover: 'assets/cover-33628204.jpg',
+    note: 'cognition-awakening.html',
+    updatedAt: '2026-12-01 15:10',
+    weread: 'https://weread.qq.com/web/reader/6a732ce07201202c6a7b30a',
+    intro: '从大脑、潜意识与元认知解释人为什么容易回到旧习惯，再落到专注、学习、行动与情绪调节四类方法，以及早起、冥想、阅读、写作、运动五项日常练习，讨论怎样把主动选择变成持续改变。'
+  },
   {
     id: 'simple-and-usable',
     title: '简约至上：交互式设计四策略（第2版）',
@@ -37,7 +52,7 @@ window.BOOKS = [
     tags: ['沟通表达', 'HEAR', '动物模型'],
     cover: 'assets/cover-38624739.jpg',
     note: 'rapport.html',
-    updatedAt: '2026-11-30 22:19',
+    updatedAt: '2026-12-01 11:13',
     weread: 'https://weread.qq.com/web/reader/23f32bc0724d5de323f52ee',
     intro: '面对有分歧、容易陷入对抗的谈话，怎样让双方还能围绕问题谈下去？两位作者以艰难对话为例，介绍建立亲和关系的 HEAR 四原则，以及用来辨认互动方式、调整自身回应的动物模型。'
   }

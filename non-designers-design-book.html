@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>《写给大家看的设计书（第 4 版）》知识结构</title>
+<style>
+:root{color-scheme:light;--page:#fdfdfc;--ink:#20261f;--muted:#6f7a70;--link:#0a6b4e;--soft:#eaf3ed;--root:#123528;--root-ink:#f2faf5;--root-muted:#c2dccd;--font:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#131814;--ink:#e8efe9;--muted:#9db0a1;--link:#5fc4a4;--soft:#1c2b22;--root:#1c3a2c}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 var(--font)}a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+main{width:min(100%,1060px);margin:auto;padding:clamp(22px,5vw,54px) clamp(18px,5vw,56px) 32px}.embedded{overflow:hidden}.embedded main{width:100%;margin:0;padding:0 0 8px}.book{margin-bottom:22px}h1{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.15;letter-spacing:.03em;margin:0 0 6px}.book p{margin:0;color:var(--muted);font-size:clamp(14px,2vw,17px)}
+figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);color:var(--root-ink);border-radius:6px}.root p{margin:0 0 6px;font-size:13px;color:var(--root-muted)}.root h2{margin:0;max-width:38ch;font-size:clamp(1.35rem,3vw,2.15rem);line-height:1.35;text-wrap:balance}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px;margin-top:14px}.module{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 6px;padding:12px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.module:hover,.module[aria-expanded="true"]{background:var(--soft)}.module[aria-expanded="true"] .module-title{color:var(--link)}.module-title{font-size:clamp(16px,2.2vw,19px);font-weight:800;line-height:1.45}.module-summary{grid-column:1/-1;color:var(--muted);font-size:14px}.toggle{color:var(--link);font-size:20px;line-height:1.3}
+.branch{grid-column:1/-1;grid-row:2;margin-top:8px;padding:4px 14px 2px}.branch .relationship{margin:8px 0 12px;color:var(--muted);font-size:13px;max-width:80ch}
+.strategy{--label-width:10.5rem;--summary-gap:10px}.strategy > summary,.strategy-heading{display:grid;grid-template-columns:var(--label-width) minmax(0,1fr) 24px;align-items:baseline;gap:var(--summary-gap);min-height:46px;padding:8px 0;list-style:none}.strategy > summary{cursor:pointer}.strategy > summary::-webkit-details-marker{display:none}.strategy > summary::after{content:"+";color:var(--link);font-size:20px;text-align:center;line-height:1}.strategy[open] > summary::after{content:"−"}.strategy > summary:hover,.strategy[open] > summary{color:var(--link)}.strategy > summary span,.strategy-heading span{color:var(--muted);font-size:14px}.strategy-heading span{grid-column:2/-1}.strategy-content{padding:2px 0 12px;font-size:14px}.strategy-content p{margin:0}
+@media(width > 720px){.strategy-content{padding-left:calc(var(--label-width) + var(--summary-gap))}}
+.module-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.module-table th,.module-table td{padding:8px 12px;vertical-align:top}.module-table thead{background:var(--soft);color:var(--link)}.module-table thead th:first-child{width:24%}.module-table tbody tr+tr{border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}.subtopics{margin:4px 0 0;padding-left:1.4em}
+.source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}
+@media(max-width:720px){.map{display:block;margin-top:10px}.module{width:100%;margin-top:4px}.branch{margin-top:4px;padding:2px 12px}.strategy > summary,.strategy-heading{grid-template-columns:minmax(0,1fr) 20px;gap:4px 6px}.strategy > summary span,.strategy-heading span{grid-column:1/-1;grid-row:2}.strategy > summary::after{grid-column:2;grid-row:1}.module-table thead th:first-child{width:34%}.module-table th,.module-table td{padding:6px}}
+@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.toggle{display:none}.module,.module-table tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+  <header class="book"><h1>写给大家看的设计书</h1><p>第 4 版 ／ Robin Williams</p></header>
+  <figure aria-labelledby="thesis">
+    <div class="root"><p>全书核心</p><h2 id="thesis">把信息排得清楚、有重点，让读者知道从哪看起、接着看哪里。</h2></div>
+    <div class="map" id="knowledge-map">
+      <button class="module" type="button" id="principles" aria-controls="principles-detail" aria-expanded="false"><span class="module-title">设计四原则</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">分组、联系、统一、主次。</span></button>
+      <section class="branch" id="principles-detail" aria-labelledby="principles" hidden>
+        <details class="strategy">
+          <summary><strong id="proximity">亲密性</strong><span>让读者从距离看出哪些内容属于同一组。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="proximity">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">组织相关信息</th><td>把有关的项目放近，用空白分开无关内容，让读者看出标题、正文或图注各归哪一组。</td></tr>
+              <tr><th scope="row">检查分组与阅读顺序</th><td>眯眼观察视线停在几处，判断零散项目能否归组。再顺着版面读一遍，检查从哪开始、读完一组后会去哪里。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="alignment">对齐</strong><span>用共同的线把版面元素联系起来。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="alignment">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">建立共同的视觉基准</th><td>用看得见或想象得到的线串起文字、图片和其他元素。给元素边缘画辅助线，检查哪些项目和其他内容失去了联系。</td></tr>
+              <tr><th scope="row">选择对齐方式</th><td>左对齐或右对齐可以形成清楚的边缘。居中较正式，但基准线容易不明显。先建立清晰的对齐关系，再有意让个别元素越出基准。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong>重复</strong><span>让读者认出相隔较远、用途相同的元素。</span></summary>
+          <div class="strategy-content"><p><strong>用反复出现的元素统一作品</strong>　字体、字重、线条、项目符号、颜色、格式、空白和对齐关系都可以重复。它们可以联系单页上相隔较远的内容，也可以贯穿多页或多件作品。重复项可以变化，只要仍能认出联系。统一建立后，有意安排的差异会更加醒目。</p></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="contrast">对比</strong><span>让重要信息先被看见，让读者分得出主次。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="contrast">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">建立视觉焦点与信息主次</th><td>找出最重要或最吸引人的内容，用字号、字重、颜色、线宽、形状或空间拉开主次。</td></tr>
+              <tr><th scope="row">判断差异是否足够明确</th><td>承担不同任务的元素只差一点时，容易被看成失误。加大差异，也可以缩小次要信息，为重点和留白腾出空间。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <p class="relationship">亲密性划分内容，对齐建立联系，重复维持统一，对比明确主次。四条原则可以同时用来检查一张版面。</p>
+      </section>
+
+      <button class="module" type="button" id="color" aria-controls="color-detail" aria-expanded="false"><span class="module-title">色彩运用</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">选色、搭配，用颜色分清主次。</span></button>
+      <section class="branch" id="color-detail" aria-labelledby="color" hidden>
+        <details class="strategy">
+          <summary><strong id="color-basics">颜色的构成</strong><span>用色轮理解颜色的位置和深浅变化。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="color-basics">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">色轮</th><td>书中用红、黄、蓝的传统色轮介绍原色、间色和三次色，借色轮的位置判断颜色之间的相邻、相对或等距关系。</td></tr>
+              <tr><th scope="row">色调的深浅变化</th><td>书中把纯色称为色调。加白得到亮色，加黑得到暗色，可用不同深浅安排背景、主体与强调部分。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="color-harmony">配色关系</strong><span>根据颜色的相对位置挑选组合。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="color-harmony">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">单色组合</th><td>用一种色调及其亮色、暗色形成统一的配色。</td></tr>
+              <tr><th scope="row">类似色组合</th><td>选色轮上相邻的颜色，保留共有的色彩成分，再用深浅拉开差别。</td></tr>
+              <tr><th scope="row">互补色组合</th><td>选色轮上相对的两种颜色。书中建议用一种作主色，另一种作强调色。</td></tr>
+              <tr><th scope="row">三色搭配</th><td><ul class="subtopics"><li><strong>等距三色组</strong>　选色轮上彼此等距的三种颜色。</li><li><strong>分裂互补三色组</strong>　选一个颜色，再选它的互补色两侧的颜色。</li></ul></td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="color-hierarchy">用色控制主次</strong><span>让强调色先被看到，让背景退后。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="color-hierarchy">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">明暗差异</th><td>即使色相不同，明暗接近时，边界也可能显得模糊。要检查视觉上的明暗差别。</td></tr>
+              <tr><th scope="row">冷暖与面积</th><td>书中把暖色形容为容易向前、冷色容易后退。大面积冷色可以承托少量暖色，让强调处先被注意。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="color-output">取色与输出</strong><span>从已有图像或调色板选色，按媒介输出。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="color-output">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">建立调色板</th><td>从图像里取色，让标题、背景和强调色与图像呼应。反复制作的作品可以共用一套调色板。</td></tr>
+              <tr><th scope="row">选择颜色模式</th><td>RGB 用于屏幕的光色，CMYK 对应四色印刷的油墨。书中提醒避免反复在两种模式之间转换。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </section>
+
+      <button class="module" type="button" id="typography" aria-controls="typography-detail" aria-expanded="false"><span class="module-title">字体与文字排版</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">排得好读，选得合适，分得出层次。</span></button>
+      <section class="branch" id="typography-detail" aria-labelledby="typography" hidden>
+        <details class="strategy">
+          <summary><strong id="type-basics">基础排版规则</strong><span>处理标点、空格、字距和段落细节。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="type-basics">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">英文标点与空格</th><td>使用合适的排印引号、撇号、连字符和破折号。书中也讲到英文句末标点后的一个空格，以及跨段引用的引号用法。</td></tr>
+              <tr><th scope="row">字距与段落</th><td>调整视觉上过大的字母间隙，检查行末断字和过短的段落末行。用段间留空或首行缩进来标示分段。</td></tr>
+              <tr><th scope="row">文字强调</th><td>用粗体、字号、字体或颜色突出重点。书中用下划线和全大写的例子说明，强调方式也会改变字形和阅读体验。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong>字体识别与选择</strong><span>看清字形差别，再为正文、标题和短句选字体。</span></summary>
+          <div class="strategy-content"><p><strong>字体类别及用途</strong>　看衬线的有无与形状、笔画粗细变化，辨认旧式体、现代体、粗衬线体、无衬线体、手写体和装饰体。书中以旧式体说明持续阅读，以现代体说明强烈的粗细变化如何使标题醒目，并提醒手写体和装饰体适合少量使用。这些例子以拉丁字母为主。</p></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="type-relations">字体组合的三种关系</strong><span>看放在一起的文字是协调、冲突，还是形成对比。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="type-relations">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">协调</th><td>用同一种字体或同一字体系列建立稳定的外观。</td></tr>
+              <tr><th scope="row">冲突</th><td>两种字体结构、粗细或形状很像，细看又有差异。诊断时先找它们相似在哪里，例如两种手写体或斜体都有明显的倾斜或书写感。</td></tr>
+              <tr><th scope="row">对比</th><td>让承担不同任务的文字形成明显差异。可以选择结构不同的字体，也可以在同一字体系列内用字号或字重拉开差别。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong>字体对比的维度</strong><span>用字体的差异区分标题、正文和引文。</span></summary>
+          <div class="strategy-content"><p><strong>六种对比手段</strong>　<strong>大小</strong>拉开字号，<strong>粗细</strong>改变文字分量，<strong>结构</strong>区分字体类别，<strong>形状</strong>改变字形轮廓，<strong>方向</strong>改变排列方向，<strong>颜色</strong>改变文字的显眼程度。放大的字母、数字或符号也能成为视觉元素。</p></div>
+        </details>
+      </section>
+
+      <button class="module" type="button" id="layout" aria-controls="layout-detail" aria-expanded="false"><span class="module-title">版面综合应用</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">在名片、传单、简报等作品中运用原则。</span></button>
+      <section class="branch" id="layout-detail" aria-labelledby="layout" hidden>
+        <div class="strategy"><div class="strategy-heading"><strong>决定信息取舍</strong><span>企业名片保留必要的身份和联系信息，省去「电话」「邮箱」「网址」等可从格式认出的标签。电子简历可以尝试适合屏幕形状的横向版式。</span></div></div>
+        <details class="strategy">
+          <summary><strong id="reading-order">安排阅读顺序</strong><span>给读者一个入口，再引导视线经过其余内容。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="reading-order">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">给视线一个入口</th><td>传单用醒目的标题或图片吸引读者，再用有对比的副标题和重复样式安排后续内容。广告也要找出最有吸引力或最重要的内容来突出。</td></tr>
+              <tr><th scope="row">让信息顺着版面读下去</th><td>用亲密性划分内容组、用对齐连接标题与图文、用对比明确主次。简报篇幅较长，尤其要理清栏目、标题与正文的关系。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="layout-space">组织版面空间</strong><span>用空白和线条分隔内容，按成品结构规划版面。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="layout-space">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">留白、栏线与间距</th><td>让空白出现在能帮助分组的位置。简报案例讨论标题、段落与栏目之间的间距，也展示了怎样用线分隔内容，减少层层套框。</td></tr>
+              <tr><th scope="row">适应印刷载体的结构</th><td>三折宣传册要给折入的一面留余量。先折纸样、再量各面宽度，根据实际折法定尺寸。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <div class="strategy"><div class="strategy-heading"><strong>统一一组作品</strong><span>包装与品牌、信笺与信封用重复建立识别。让标识图形、字体、颜色或共同的样式持续出现，再按作品的用途和尺寸调整。</span></div></div>
+        <div class="strategy"><div class="strategy-heading"><strong>观察、改稿与自测</strong><span>对照改稿前后的版面，沿自己的视线读一遍，说清哪里分组不明、哪里缺少对齐、哪里重点不突出，再用具体原则解释改动。书中还给出明信片改版示例，以及自测、答案与建议。</span></div></div>
+        <p class="relationship">先理清信息关系，再用对齐、重复和对比建立阅读顺序，用色彩与字体落实层次，最后回到版面检查读者会怎样看。</p>
+      </section>
+    </div>
+  </figure>
+  <details class="source">
+    <summary>参考来源</summary>
+    <p>依据第 4 版的目录、章节热门划线和出版社公开资料整理。书末另有本书所用字体、术语和资源，以及关于教学和日常设计的附录。</p>
+    <p><a href="https://weread.qq.com/web/reader/bd1326605dd9eebd18b21f1">微信读书</a> ／ <a href="https://www.peachpit.com/store/non-designers-design-book-design-and-typographic-principles-9780133966152">Peachpit 第 4 版书目与样章</a> ／ <a href="https://www.oreilly.com/library/view/the-non-designers-design/9780133966350/toc.html">O’Reilly 第 4 版目录</a></p>
+  </details>
+  <noscript>开启 JavaScript 可展开四个模块。</noscript>
+</main>
+<script>
+'use strict';
+if (window.frameElement) document.documentElement.classList.add('embedded');
+const modules = [...document.querySelectorAll('#knowledge-map > .module')];
+function setOpen(button, open) {
+  button.setAttribute('aria-expanded', String(open));
+  document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+  button.querySelector('.toggle').textContent = open ? '−' : '+';
+}
+for (const button of modules) {
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'false';
+    for (const other of modules) setOpen(other, open && other === button);
+  });
+}
+</script>
+</body>
+</html>

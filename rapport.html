@@ -14,7 +14,10 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
 .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:14px}
 .module{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 8px;padding:12px 14px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.module:hover,.module[aria-expanded="true"]{background:var(--soft)}.module[aria-expanded="true"] .module-title{color:var(--link)}.module-title{font-size:clamp(16px,2.2vw,19px);font-weight:800;line-height:1.45}.module-summary{grid-column:1/-1;color:var(--muted);font-size:14px}.toggle{display:grid;place-items:center;min-width:24px;height:26px;font-size:22px;color:var(--link);line-height:1}
 .branch{grid-column:1/-1;grid-row:2;margin-top:8px;padding:4px 14px 2px}.branch h3{font-size:18px;margin:0 0 4px}.branch h4{font-size:16px;margin:16px 0 0}.branch p{margin:4px 0 8px}.branch dl{margin:0}.branch dl>div{padding:8px 0;display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,4fr);gap:4px 14px}.branch dt{font-weight:700}.branch dd{margin:0}.branch dd,.branch li,.branch p{font-size:15px;max-width:74ch}
-@media(width > 640px){.branch .hear>div{grid-template-columns:3rem minmax(0,1fr);column-gap:10px}.branch .animals>div{grid-template-columns:7.5rem minmax(0,1fr);column-gap:10px}}
+@media(width > 640px){.branch .hear>div{grid-template-columns:3rem minmax(0,1fr);column-gap:10px}}
+.animal-topic{padding:8px 0;--topic-label:4rem;--topic-gap:10px}.animal-topic h3{font-size:16px;margin:0}.animal-topic summary{display:grid;grid-template-columns:var(--topic-label) minmax(0,1fr) 20px;align-items:baseline;gap:var(--topic-gap);list-style:none;cursor:pointer}.animal-topic summary::-webkit-details-marker{display:none}.animal-topic summary::after{content:"+";color:var(--link);text-align:center}.animal-topic[open] summary::after{content:"−"}.animal-topic[open] summary strong,.animal-topic summary:hover strong{color:var(--link)}.animal-topic summary span{color:var(--muted);font-size:14px}
+.module-table{--table-inset:calc(var(--topic-label) + var(--topic-gap));margin:8px 0 4px var(--table-inset);width:calc(100% - var(--table-inset));table-layout:fixed;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.module-table th,.module-table td{padding:7px 10px;vertical-align:top}.module-table thead{background:var(--soft);color:var(--link)}.module-table th:first-child{width:7rem}.response-table th:first-child{width:9rem}.module-table tbody tr+tr{border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}.module-table small{display:block;color:var(--muted);font-size:.86em;font-weight:400}
+@media(max-width:640px){.animal-topic summary{grid-template-columns:minmax(0,1fr) 20px;gap:2px 8px}.animal-topic summary span{grid-column:1/-1;grid-row:2}.animal-topic summary::after{grid-column:2;grid-row:1}.module-table{--table-inset:0px;font-size:13px}.module-table th,.module-table td{padding:6px}.module-table th:first-child{width:27%}.response-table th:first-child{width:34%}}
 .reflection{margin-top:6px}.reflection summary{cursor:pointer;color:var(--link);width:fit-content}.reflection ul{margin:7px 0 0;padding-left:1.35em}.reflection li+li{margin-top:4px}
 .source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}
 @media(max-width:640px){.book{margin-bottom:16px}.map{display:block;margin-top:10px}.module{width:100%;margin-top:4px;padding:10px 12px}.module:first-child{margin-top:0}.branch{margin-top:4px;padding:2px 12px}.branch dl>div{grid-template-columns:1fr;gap:2px}.source{margin-top:14px}}
@@ -66,13 +69,33 @@ figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);colo
         <span class="module-summary">看清双方此刻的行为，调整自己的回应。</span>
       </button>
       <section class="branch" id="animal-model-detail" aria-labelledby="animal-model" hidden>
-        <p>第 5 章用权力和亲密两条轴描述双方此刻的行为。同一个人会随情境变化，同一种行为也有能帮助沟通和使沟通受阻的表现。</p>
-        <dl class="animals">
-          <div><dt>权力轴</dt><dd><strong>狮子</strong>　主动给方向，过头会变成控制。<br><strong>老鼠</strong>　耐心听、适时让出主导权，过头会变成盲从。</dd></div>
-          <div><dt>亲密轴</dt><dd><strong>霸王龙</strong>　坦率指出分歧或界限，过头会变成攻击。<br><strong>猴子</strong>　友好地寻找合作空间，过头会变成讨好或丢掉界限。</dd></div>
-          <div><dt>灵活应变</dt><dd>识别自己的行为 → 判断他人的行为 → 灵活应变。觉察自己惯用的做法，再根据沟通目标选择回应。比如对方开始指责，你可以坦率说明界限。对方愿意谈具体的困难时，再转为耐心听。</dd></div>
-          <div><dt>怎么配合 HEAR</dt><dd>书里先介绍 HEAR，再讲怎样随情境调整行为。交谈时，观察和调整从当下就可以开始，也能帮助建立或恢复亲和。比如坦率说明界限时，用诚实说清事实，用反馈核对对方的顾虑。亲和让双方愿意继续谈，谈话仍要朝原先的目标推进。</dd></div>
-        </dl>
+        <details class="animal-topic">
+          <summary><strong id="animal-types">动物模型</strong><span>用四种动物描述当下的行为，不给人贴性格标签。</span></summary>
+          <table class="module-table" aria-labelledby="animal-types">
+            <thead><tr><th scope="col">行为模式</th><th scope="col">正面表现</th><th scope="col">负面表现</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">狮子<small>权力轴</small></th><td>主动给方向，承担主导责任。</td><td>控制对方，不给对方发言或选择的空间。</td></tr>
+              <tr><th scope="row">老鼠<small>权力轴</small></th><td>耐心听，适时让出主导权。</td><td>盲从，即使有异议也不敢提。</td></tr>
+              <tr><th scope="row">霸王龙<small>亲密轴</small></th><td>坦率指出分歧或界限。</td><td>用指责或攻击表达不满。</td></tr>
+              <tr><th scope="row">猴子<small>亲密轴</small></th><td>友好地寻找合作空间。</td><td>一味讨好，放弃自己的界限。</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <details class="animal-topic">
+          <summary><strong id="response-steps">灵活应变</strong><span>识别自己的行为 → 判断他人的行为 → 灵活应变。</span></summary>
+          <table class="module-table response-table" aria-labelledby="response-steps">
+            <thead><tr><th scope="col">步骤</th><th scope="col">怎么做</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">识别自己的行为</th><td>留意自己此刻在做什么。遇到分歧，是急着主导、立刻反驳，还是习惯退让？</td></tr>
+              <tr><th scope="row">判断他人的行为</th><td>看对方此刻的言行。比如对方是在直接说出不同意见，还是已经开始指责？</td></tr>
+              <tr><th scope="row">灵活应变</th><td>按沟通目标选回应。对方开始指责时，可以坦率说明界限；对方愿意谈具体困难时，再转为耐心倾听。</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <div class="animal-topic">
+          <h3>怎么配合 HEAR</h3>
+          <p>书里先介绍 HEAR，再讲怎样随情境调整行为。交谈时，观察和调整从当下就可以开始，也能帮助建立或恢复亲和。比如坦率说明界限时，用诚实说清事实，用反馈核对对方的顾虑。亲和让双方愿意继续谈，谈话仍要朝原先的目标推进。</p>
+        </div>
       </section>
     </div>
   </figure>
