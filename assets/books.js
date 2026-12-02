@@ -11,6 +11,7 @@ window.TAXONOMY = [
   { name: '艺术设计', subs: ['绘画','摄影','音乐','设计','建筑','电影与戏剧','书法篆刻'] }
 ];
 window.BOOKS = [
+  {"id":"yujun-product-methodology","title":"俞军产品方法论","author":"俞军等","translator":"","publisher":"中信出版集团","category":"商业财经","subcategory":"产品与运营","tags":["产品经理","用户价值","交易模型","决策"],"cover":"assets/cover-28165041.jpg","note":"yujun-product-methodology.html","updatedAt":"2026-12-02 15:37","weread":"https://weread.qq.com/web/reader/1cc3252071adc3b11cc0162","intro":"以经济学的视角重述产品经理的工作：企业、用户与产品如何交换价值，交易模型如何解释各方的效用与成本，理性决策怎样落地，以及产品经理的选拔、能力成长与职业方向。"},
   {"id":"non-designers-design-book","title":"写给大家看的设计书（第4版）","author":"Robin Williams（罗宾·威廉姆斯）","translator":"苏金国、李盼等","publisher":"人民邮电出版社","category":"艺术设计","subcategory":"设计","tags":["平面设计","设计原则","色彩","排版"],"cover":"assets/cover-907758.jpg","note":"non-designers-design-book.html","updatedAt":"2026-12-01 16:10","weread":"https://weread.qq.com/web/reader/bd1326605dd9eebd18b21f1","intro":"从亲密性、对齐、重复、对比四条原则入手，讲解如何用色彩和字体建立层次，并通过名片、传单、简报、宣传册等实例练习组织版面。"},
   {
     id: 'cognition-awakening',

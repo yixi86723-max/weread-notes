@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>《俞军产品方法论》知识结构</title>
+<style>
+:root{color-scheme:light;--page:#fdfdfc;--ink:#20261f;--muted:#6f7a70;--link:#0a6b4e;--soft:#eaf3ed;--root:#123528;--root-ink:#f2faf5;--root-muted:#c2dccd;--font:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#131814;--ink:#e8efe9;--muted:#9db0a1;--link:#5fc4a4;--soft:#1c2b22;--root:#1c3a2c}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 var(--font)}a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+main{width:min(100%,1060px);margin:auto;padding:clamp(22px,5vw,54px) clamp(18px,5vw,56px) 32px}.embedded{overflow:hidden}.embedded main{width:100%;margin:0;padding:0 0 8px}.book{margin-bottom:22px}h1{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.15;letter-spacing:.03em;margin:0 0 6px}.book p{margin:0;color:var(--muted);font-size:clamp(14px,2vw,17px)}
+figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);color:var(--root-ink);border-radius:6px}.root p{margin:0 0 6px;font-size:13px;color:var(--root-muted)}.root h2{margin:0;max-width:38ch;font-size:clamp(1.35rem,3vw,2.15rem);line-height:1.35;text-wrap:balance}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px;margin-top:14px}.module{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 6px;padding:12px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.module:hover,.module[aria-expanded="true"]{background:var(--soft)}.module[aria-expanded="true"] .module-title{color:var(--link)}.module-title{font-size:clamp(16px,2.2vw,19px);font-weight:800;line-height:1.45}.module-summary{grid-column:1/-1;color:var(--muted);font-size:14px}.toggle{color:var(--link);font-size:20px;line-height:1.3}
+.branch{grid-column:1/-1;grid-row:2;margin-top:8px;padding:4px 14px 2px}.branch .relationship{margin:8px 0 12px;color:var(--muted);font-size:13px;max-width:80ch}
+.strategy{--label-width:10.5rem;--summary-gap:10px}.strategy > summary,.strategy-heading{display:grid;grid-template-columns:var(--label-width) minmax(0,1fr) 24px;align-items:baseline;gap:var(--summary-gap);min-height:46px;padding:8px 0;list-style:none}.strategy > summary{cursor:pointer}.strategy > summary::-webkit-details-marker{display:none}.strategy > summary::after{content:"+";color:var(--link);font-size:20px;text-align:center;line-height:1}.strategy[open] > summary::after{content:"−"}.strategy > summary:hover,.strategy[open] > summary{color:var(--link)}.strategy > summary span,.strategy-heading span{color:var(--muted);font-size:14px}.strategy-heading span{grid-column:2/-1}.strategy-content{padding:2px 0 12px;font-size:14px}.strategy-content p{margin:0}
+@media(width > 720px){.strategy-content{padding-left:calc(var(--label-width) + var(--summary-gap))}}
+.module-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.module-table th,.module-table td{padding:8px 12px;vertical-align:top}.module-table thead{background:var(--soft);color:var(--link)}.module-table thead th:first-child{width:24%}.module-table tbody tr+tr{border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}.subtopics{margin:4px 0 0;padding-left:1.4em}.strategy-content > table + table{margin-top:10px}.influence thead th:last-child{width:18%}
+.influence-row > summary{display:grid;grid-template-columns:24% minmax(0,1fr) 24px;align-items:baseline;padding:8px 0;list-style:none;cursor:pointer;font-size:14px;line-height:1.6;border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}.influence-row > summary::-webkit-details-marker{display:none}.influence-row > summary strong{padding:0 12px}.influence-row > summary span{padding:0 12px;color:var(--muted)}.influence-row > summary::after{content:"+";color:var(--link);font-size:20px;text-align:center;line-height:1}.influence-row[open] > summary::after{content:"−"}.influence-row > summary:hover,.influence-row[open] > summary{color:var(--link)}.influence-body{padding:2px 0 10px}
+.tail-table{border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}.tail-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tail-table tbody th{width:24%}
+.source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}
+@media(max-width:720px){.map{display:block;margin-top:10px}.module{width:100%;margin-top:4px}.branch{margin-top:4px;padding:2px 12px}.strategy > summary,.strategy-heading{grid-template-columns:minmax(0,1fr) 20px;gap:4px 6px}.strategy > summary span,.strategy-heading span{grid-column:1/-1;grid-row:2}.strategy > summary::after{grid-column:2;grid-row:1}.module-table thead th:first-child{width:34%}.module-table th,.module-table td{padding:6px}}
+@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.toggle{display:none}.module,.module-table tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+  <header class="book"><h1>俞军产品方法论</h1><p>俞军等 ／ 中信出版集团</p></header>
+  <figure aria-labelledby="thesis">
+    <div class="root"><p>全书核心</p><h2 id="thesis">企业通过产品为用户创造价值，并从交易中获得回报；产品经理的工作是让这种交换发生并持续变好。</h2></div>
+    <div class="map" id="knowledge-map">
+      <button class="module" type="button" id="value" aria-controls="value-detail" aria-expanded="false"><span class="module-title">企业、用户与产品的价值关系</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">价值从哪里来，由谁获得。</span></button>
+      <section class="branch" id="value-detail" aria-labelledby="value" hidden>
+        <div class="strategy"><div class="strategy-heading"><strong>三方如何交换价值</strong><span>企业发现机会并组织资源，产品把资源转化成用户可以使用的解决方案。用户通过使用获得效用，同时付出金钱、时间、注意力等成本；企业通过收费、广告或其他方式获得经营回报。书中以 QQ 音乐为例：同一个产品给用户带来听歌体验，也为企业带来会员、单次购买、广告等不同回报。</span></div></div>
+        <details class="strategy">
+          <summary><strong id="user">用户是什么</strong><span>用户是特定情境下的需求集合：从人在什么场景里想解决什么问题来定义用户。同一个人通勤、出差、深夜回家时，对出行产品的需求可以不同。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="user">
+            <thead><tr><th scope="col">用户的属性</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">异质性</th><td>不同人对同一属性的偏好不同。</td></tr>
+              <tr><th scope="row">情境性</th><td>同一个人的需求也会随时间、地点、任务和约束变化。</td></tr>
+              <tr><th scope="row">可塑性</th><td>需求会随经验、环境、认知和可用方案变化。用户使用过新方案之后，对旧方案的评价也可能改变。</td></tr>
+              <tr><th scope="row">自利性</th><td>用户依据自己感知的得失行动。</td></tr>
+              <tr><th scope="row">有限理性</th><td>用户在信息、时间和认知能力受限时做判断，常借助习惯、经验和外部线索。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="user-value">用户价值如何形成</strong><span>价值是主观效用，来自新旧方案的比较。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="user-value">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">价值是用户感受到的效用</th><td>同一项功能对不同人、不同情境的价值不同。用户对价值的判断还会随实际体验和反馈更新。</td></tr>
+              <tr><th scope="row">新旧方案的比较</th><td><strong>用户价值 = 新体验 − 旧体验 − 替换成本。</strong>旧体验是用户当下真正采用的办法，也可能是人工处理、将就或暂时不做；替换成本包括学习、迁移、习惯改变和承担不确定性的成本。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="product">产品是什么</strong><span>产品是解决方案，也是交换价值的载体。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="product">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">有效用</th><td>产品能在真实情境中满足需求，用户愿意采用。</td></tr>
+              <tr><th scope="row">有利润</th><td>企业能从产品获得回报，支撑所投入的资源。</td></tr>
+              <tr><th scope="row">可持续</th><td>用户价值和经营回报能够持续产生。需求、竞争和成本条件变化时，产品仍要经得起检验。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="enterprise">企业为何存在</strong><span>发现市场机会，把生产组织得比市场协调更有效率。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="enterprise">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">发现市场机会</th><td>识别有待满足的需求和可能获得的经营回报。市场、制度和关键技术的变化都可能创造新机会。</td></tr>
+              <tr><th scope="row">组织生产</th><td>通过分工、协作、管理和知识积累提高效率。企业内部组织的成本低于反复通过市场协调的成本时，组织生产就有优势。</td></tr>
+              <tr><th scope="row">积累组织能力</th><td>共同目标、信念、知识和运行机制影响执行效率。成功和失败的尝试都会帮助企业识别方案的适用边界，沉淀以后可以复用的经验。</td></tr>
+              <tr><th scope="row">兼顾经营与社会责任</th><td>企业要维持生存和成长，也要考虑经营活动给其他参与者与社会带来的影响。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <p class="relationship">用户需求界定机会，企业组织资源做出产品，用户通过使用获得价值，企业通过交易获得回报。三方的价值交换成立，产品才能持续存在。</p>
+      </section>
+
+      <button class="module" type="button" id="trade" aria-controls="trade-detail" aria-expanded="false"><span class="module-title">交易模型</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">各方为什么愿意交换，怎样让交易持续。</span></button>
+      <section class="branch" id="trade-detail" aria-labelledby="trade" hidden>
+        <details class="strategy">
+          <summary><strong id="trade-model">交易与交易模型</strong><span>为预期收益付出预期成本，设计各方的得失。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="trade-model">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">交易是得失的交换</th><td>用户注册、授权、等待、试用或付费，都可以从交易角度理解。参与者会比较预期得到什么、要付出什么，以及有哪些替代选择。</td></tr>
+              <tr><th scope="row">利从何来</th><td>找出额外收益的来源。例如减少空驶、缩短等待、提高匹配效率，或者把原本闲置的资源用起来。</td></tr>
+              <tr><th scope="row">利往何去</th><td>看新增收益分给了谁、成本与风险由谁承担。平台业务还要检查用户、供给方和平台各自的收益变化。</td></tr>
+              <tr><th scope="row">激励相容与长期交易</th><td>规则要让各方按自身利益行动时，也有动力维持交易。一次促成成交的规则如果损害一方的长期收益，后续供给和参与意愿也会改变。</td></tr>
+              <tr><th scope="row">损失感知与选择成本</th><td>用户对失去已有利益往往更敏感。增加选项可以照顾不同需求，也会增加搜索、比较和判断成本。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="utility">效用与四种需求</strong><span>判断需求类型，决定先补什么、继续投什么。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="utility">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">底线需求</th><td>未满足时，用户可能直接放弃交易。达到底线是参与的前提。</td></tr>
+              <tr><th scope="row">够用就好</th><td>达到用户可接受的水平后，继续投入带来的额外效用有限。</td></tr>
+              <tr><th scope="row">越多越好</th><td>在相关范围内，改善程度越高，用户获得的效用越大。是否继续投入还要看新增成本。</td></tr>
+              <tr><th scope="row">惊喜</th><td>用户原本没有形成明确预期，实际获得后产生额外满意。惊喜反复出现后，也可能变成稳定预期。同一种产品属性对不同人可能属于不同类型。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="marginal">边际分析</strong><span>判断多做一点是否还值得。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="marginal">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">边际效用</th><td>再增加一单位功能、服务或消费，用户多获得多少效用。随着已经获得的数量增加，新增效用可能递减。</td></tr>
+              <tr><th scope="row">边际成本</th><td>再多服务一位用户、多完成一笔交易或多做一项改进，额外付出多少。</td></tr>
+              <tr><th scope="row">边际利润</th><td>比较新增收益和新增成本，判断扩张、补贴或继续投入是否值得。已有业务的平均表现与下一单位投入的结果可能不同。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="cost">交易的成本</strong><span>付出不止价格，还有机会与摩擦。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="cost">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">直接成本</th><td>为获取或提供产品直接支付的成本，例如购买价格。</td></tr>
+              <tr><th scope="row">机会成本</th><td>采用当前方案时，放弃的最佳替代方案所能带来的收益。时间、预算和人力投入都可以据此比较。</td></tr>
+              <tr><th scope="row">交易成本</th><td>达成和维持交易所付出的成本，常来自信息不充分、不对称或难以验证。标准化、品牌、信誉与更充分的信息可以降低相应成本。<ul class="subtopics"><li><strong>市场型</strong>　搜寻与度量、询价与决策、实施与保障。</li><li><strong>管理型</strong>　企业内部组织协调的成本。</li><li><strong>政治型</strong>　制度与公共决策相关的成本。</li></ul></td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <div class="strategy"><div class="strategy-heading"><strong>供需定律</strong><span>在其他条件不变时，价格降低通常会增加需求量。产品规则变化往往同时影响多个条件：补贴改变了实付价格，还可能改变供给意愿、等待时间和用户预期。分析交易量变化时，要辨认哪些条件一起变了。</span></div></div>
+        <details class="strategy">
+          <summary><strong id="relative-price">相对价格与边际交易</strong><span>用总付出与效用组合之比观察交易。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="relative-price">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">相对价格</th><td><strong>相对价格 =（直接成本 + 交易成本）÷ 效用组合。</strong>这是书中用来观察产品交易的表达，关注用户为了得到一组效用，总共付出了多少。</td></tr>
+              <tr><th scope="row">改善成本或效用</th><td>可以降低直接价格、减少搜寻和履约摩擦，也可以增加、替换或改善效用。不同用户看重的效用组合不同，同样的改动对不同人未必同样有价值。</td></tr>
+              <tr><th scope="row">促成边际交易</th><td>找出原本接近成交、因某项成本或效用不足而没有成交的情境。改变这项条件，观察能否让这些交易发生。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <p class="relationship">效用解释参与者想得到什么，成本解释要付出什么，边际分析判断多做一点是否值得，供需定律和相对价格解释条件改变时哪些交易会发生。</p>
+      </section>
+
+      <button class="module" type="button" id="decision" aria-controls="decision-detail" aria-expanded="false"><span class="module-title">决策与落地</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">选方案、协调执行、检验结果。</span></button>
+      <section class="branch" id="decision-detail" aria-labelledby="decision" hidden>
+        <details class="strategy">
+          <summary><strong id="rational">理性决策的顺序</strong><span>先看清现实，再定目标，最后选行动。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="rational">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">理性的信念</th><td>先判断现实是怎样的。区分事实、推断与假设，并随证据更新判断。理解群体行为时，从具体个人的处境、偏好和约束出发，即书中讨论的<strong>方法论上的个人主义</strong>。</td></tr>
+              <tr><th scope="row">理性的目标</th><td>明确希望实现什么，以及多个目标之间如何取舍。用户体验、规模、利润、公平和安全可能同时相关。</td></tr>
+              <tr><th scope="row">理性的行动</th><td>在市场和组织约束下比较可行方案，估计预期结果，并考虑直接成本、交易成本、机会成本和相应风险。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="value-levers">用用户价值比较方案</strong><span>从公式的三个变量找改进点。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="value-levers">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">改善新体验</th><td>找到影响用户选择的环节，改动用户真正重视的属性。</td></tr>
+              <tr><th scope="row">找准旧体验</th><td>弄清用户原本用什么办法解决问题，估计新方案究竟改善了多少。</td></tr>
+              <tr><th scope="row">降低替换成本</th><td>减少学习、迁移、习惯改变和试用风险，让已有价值更容易被用户感知和采用。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="decision-methods">三种决策方向</strong><span>数据、逻辑与主观判断各有适用条件。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="decision-methods">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">数据决策</th><td>用观察数据和实验帮助判断。先确认数据能回答什么问题，再解释结果和可能的原因。</td></tr>
+              <tr><th scope="row">逻辑决策</th><td>从事实、假设和约束出发推导结论。把前提和推理过程讲清楚，才能发现分歧、检验结论。</td></tr>
+              <tr><th scope="row">主观判断决策</th><td>在信息不足、经验难以完整表达或时间有限时，依靠已有知识和经验做判断。后续通过实际反馈检验并修正。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="bias">常见的决策误区</strong><span>七类认知偏误怎样扭曲判断。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="bias">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">归因偏误</th><td>误判行为或结果的原因，例如过度归因于个人特征，低估情境和约束。</td></tr>
+              <tr><th scope="row">锚定效应</th><td>先接触到的数字或判断成为参照，对后续估计产生过大影响。</td></tr>
+              <tr><th scope="row">选择性注意</th><td>注意到某类信息后，更容易看见这类信息，进而误判它实际出现的频率。分析样本时也要看到哪些人和结果没有进入观察范围。</td></tr>
+              <tr><th scope="row">刻板印象</th><td>以群体标签推断具体个人，忽略群体内部差异及当事人的处境。</td></tr>
+              <tr><th scope="row">自我中心偏误</th><td>用自己的经历、信息和偏好推测他人，高估他人与自己的相似程度。</td></tr>
+              <tr><th scope="row">信念偏误</th><td>因为结论符合已有信念，就高估论据的质量或推理的有效性。</td></tr>
+              <tr><th scope="row">决策类偏误</th><td><strong>沉没成本</strong>使人因已经付出而继续投入；<strong>结果偏误</strong>使人用事后的结果倒推当初的决策质量。判断时要回到当时可得的信息和备选方案。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="execution">推动决策落地</strong><span>分析利益、建立共识；书中借组织行为学列出影响他人的十种方法。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="execution">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">分析利益关系</th><td>辨认谁受益、谁承担成本、谁负责执行、谁有权决定，并理解各方顾虑。</td></tr>
+              <tr><th scope="row">找共同利益并沟通</th><td>说清为什么改变、各方具体会受到什么影响、要付出什么代价。根据反馈修正方案或推进方式。</td></tr>
+              <tr><th scope="row">议程设置</th><td>通过安排讨论顺序，决定先形成哪些共识、先解决哪些分歧。议程会影响决策过程，使用时要考虑各方能否充分理解关键取舍。</td></tr>
+            </tbody>
+          </table>
+          <details class="influence-row">
+            <summary><strong>影响他人的方法</strong><span>组织行为学的九种影响策略，另加一条实践经验，各有适用对象。</span></summary>
+            <div class="influence-body"><table class="module-table influence" aria-label="影响他人的方法">
+              <thead><tr><th scope="col">方法</th><th scope="col">做法</th><th scope="col">适用对象</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">合法性</th><td>依靠你的职权，或者强调你的要求符合组织的规章制度。</td><td>同事或下属</td></tr>
+                <tr><th scope="row">理性说服</th><td>提出符合逻辑的观点和事实依据来证明某个请求的合理性。</td><td>老板、同事或下属</td></tr>
+                <tr><th scope="row">鼓舞式诉求</th><td>通过呼吁某个目标的价值观、需求、希望和渴望来引起情感认同。</td><td>下属</td></tr>
+                <tr><th scope="row">商议</th><td>通过让他人参与决定如何实施你的计划来增强他人对你的支持。</td><td>同事或下属</td></tr>
+                <tr><th scope="row">交换</th><td>通过给他人提供某些利益或好处来换取其对某项要求的遵循。</td><td>同事或下属</td></tr>
+                <tr><th scope="row">个人式诉求</th><td>利用友谊或忠诚来获得他人的同意。</td><td>同事</td></tr>
+                <tr><th scope="row">逢迎</th><td>在提出请求之前先采取吹捧、赞扬或友善行为。</td><td>同事或下属</td></tr>
+                <tr><th scope="row">施压</th><td>使用警告、威胁和反复要求等手段。</td><td>下属</td></tr>
+                <tr><th scope="row">联盟</th><td>通过寻求他人的帮助或支持来说服目标对象同意。</td><td>同事</td></tr>
+                <tr><th scope="row">大胆承认自己的不足</th><td>没有人是万能的，不能一开始就把事情的所有方面都想清楚。有些设计或问题在事后才发现不足，勇敢承认自己考虑不周，也可争取新方案迅速落地。</td><td>—</td></tr>
+              </tbody>
+            </table></div>
+          </details>
+          <table class="module-table tail-table" aria-label="推动决策落地（续）">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">用结果修正判断</th><td>实施后观察真实行为和异常案例，检验原来的假设，并据此调整判断和规则。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="cases">六个决策案例</strong><span>原书用出行场景演示权衡过程。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="cases">
+            <thead><tr><th scope="col">原书案例</th><th scope="col">所用的判断</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">快车动态调价与排队模式</th><td>动态价格和排队都能应对供不应求，用户分别承担价格或时间成本。方案还要考虑排队的可预期性、公平感，以及紧急需求如何优先得到服务。</td></tr>
+              <tr><th scope="row">醉酒乘客打车</th><td>同时考虑乘客出行价值、司机风险与平台责任。识别与处置风险也有成本，规则需要能在真实现场执行。</td></tr>
+              <tr><th scope="row">拼车价值分配</th><td>算清拼车创造了哪些额外收益，以及乘客、司机和平台如何分担绕路、等待等成本、分享收益。</td></tr>
+              <tr><th scope="row">车内遗失物品</th><td>沿着失物找回的流程看信息、责任和协助义务，降低乘客、司机与平台来回协调的成本。</td></tr>
+              <tr><th scope="row">乘客中途修改目的地</th><td>乘客获得了灵活性，司机原先接受订单时判断的路线、时间和收益也随之变化。规则要处理双方预期的变化。</td></tr>
+              <tr><th scope="row">司乘纠纷判责</th><td>同时考虑判责准确性、取证成本和误判后果。书中讨论了「判责不清，平台承担」，以及通过上游规则和流程减少纠纷。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <p class="relationship">先立信念与目标，再比较方案；用用户价值的三个变量找改进点，用数据、逻辑和判断得出结论，警惕认知偏误，落地时协调各方利益，最后用真实结果检验判断。</p>
+      </section>
+
+      <button class="module" type="button" id="growth" aria-controls="growth-detail" aria-expanded="false"><span class="module-title">产品经理的能力与成长</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">谁来做判断，怎样提高判断质量。</span></button>
+      <section class="branch" id="growth-detail" aria-labelledby="growth" hidden>
+        <details class="strategy">
+          <summary><strong id="role">角色如何演变</strong><span>不同时代的产品经理，重心不同。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="role">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">消费品产品经理</th><td>工作重心更多在品牌、定位、营销和渠道，需要协调把产品送到目标消费者面前。</td></tr>
+              <tr><th scope="row">软件产品经理</th><td>工作重心更多在理解客户需求、定义产品和协调开发交付。</td></tr>
+              <tr><th scope="row">互联网产品经理</th><td>产品能够规模化分发，行为反馈更快，迭代更频繁。平台型业务还需要权衡多方参与者的需求与利益。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="functions">四项工作职能</strong><span>需求、生产、销售，加上跨职能协调。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="functions">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">需求</th><td>理解用户、定义产品，并判断哪些需求值得做、哪些先做。书中讨论用户调研和洞察、需求分析、试错型判断与新业务决策。</td></tr>
+              <tr><th scope="row">生产</th><td>将产品定义变成可以交付的方案，在技术、资源和时间约束下协调实现。</td></tr>
+              <tr><th scope="row">销售</th><td>关注产品如何触达用户、被采用并形成交易。不同组织里，这项职能可以由产品经理和其他岗位共同承担。</td></tr>
+              <tr><th scope="row">跨职能协调</th><td>在需求、生产、销售之间建立共识并推动执行。产品阶段和团队分工会改变产品经理应把精力放在哪里。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="selection">选拔看什么</strong><span>讲座的基本素质与书中面试考察取并集；面试追问熟悉项目，也考陌生问题。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="selection">
+            <thead><tr><th scope="col">基本素质</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">批判性思维</th><td>讲座称之为「逻辑」，列在基本素质之首：能识别前提、检查证据、发现推理漏洞，并在新证据出现时调整结论。</td></tr>
+              <tr><th scope="row">同理心</th><td>能否站在别人的角度去思考，准确地察觉和判断别人的体验和感受，理解不同人所处的情境、掌握的信息和在意的得失。</td></tr>
+              <tr><th scope="row">产品心</th><td>真的喜欢做产品经理，碰到问题后优先用产品经理的方式解决问题，真正去创造用户价值、想做好这个产品。书中把产品心类比为匠心。</td></tr>
+              <tr><th scope="row">用户模型</th><td>对用户的需求、行为、偏好与约束有可用于解释和预测的认识。</td></tr>
+              <tr><th scope="row">产品经理基础</th><td>明白作为产品经理应该做什么、怎么做：怎么调研、怎么弄明白一个领域、怎么帮用户升级，以及在内部如何跟研发、技术打交道。<ul class="subtopics"><li><strong>用户思维</strong>　产品经理的第一关键词，一定要养成。</li><li><strong>经验复用性</strong></li><li><strong>思维框架</strong>　有良好的思维框架，能比较容易把事情想清楚。</li><li><strong>细节敏感</strong></li><li><strong>妥协</strong>　得理不饶人的人不宜提拔到太高的位置；不愿意妥协，未来协作会越做越累。</li><li><strong>沟通能力</strong>　对答如流、简洁精准；另一层意义是能推动、说服别人。</li><li><strong>产品技能熟练度</strong>　能结合实际任务使用产品工作中的方法和工具，把判断推进到定义、执行与验证。</li></ul></td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <div class="strategy"><div class="strategy-heading"><strong>经验、智慧与平台匹配</strong><span>书中用<strong>产品经理的价值 = 经验等级 × 平台匹配度 × 智慧等级</strong>表达用人判断。经验要放到具体业务和发展阶段里看；平台匹配度关系到已有能力能否发挥；智慧等级体现在处理复杂约束和权衡的判断力上。资深外聘还需要考虑人、业务和团队之间的磨合成本。</span></div></div>
+        <details class="strategy">
+          <summary><strong id="model-building">从理解用户到设计交易</strong><span>能力成长的主线。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="model-building">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">建立用户模型</th><td>亲自体验产品，观察真实用户和使用情境，结合反馈、统计数据及异常案例，理解行为背后的得失。</td></tr>
+              <tr><th scope="row">预测、验证与复盘</th><td>在行动前说清预期发生什么，行动后用数据、实验和个案对照预期，反复修正对用户和业务的理解。</td></tr>
+              <tr><th scope="row">建立交易模型</th><td>在理解单个用户的基础上，再看多方各自的效用、成本与激励，判断怎样创造增量价值并使交易持续。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="experience">六种产品经历</strong><span>各有训练价值的成长场景。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="experience">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">从 0 到 1</th><td>从识别机会、定义方案走到首批用户实际采用，检验需求和产品能否成立。</td></tr>
+              <tr><th scope="row">做深做透</th><td>长期处理同一业务的细节、异常、规则与结构性问题，积累对该领域的深入判断。</td></tr>
+              <tr><th scope="row">做宽做杂</th><td>接触不同业务和不同类型的任务，扩大经验范围，理解方法在哪些条件下可以迁移。</td></tr>
+              <tr><th scope="row">大用户量</th><td>在规模下处理需求差异、小概率事件、规则的普遍影响及复杂协作。</td></tr>
+              <tr><th scope="row">商业闭环</th><td>理解从创造用户价值到获得经营回报的完整过程，知道各环节如何相互影响。</td></tr>
+              <tr><th scope="row">团队建设</th><td>学会选人、分工、培养和协调，使团队具备持续做产品的能力。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="environment">成长环境与学习</strong><span>环境给机会，阅读与实践互相校验。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="environment">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">成长环境</th><td>看团队是否重视逻辑、同理心、经验和数据，以及个人能否接触真实用户、参与判断、收到结果反馈。</td></tr>
+              <tr><th scope="row">阅读、实践与思考</th><td>把书里的概念用于解释实际问题，再用反馈检查自己的理解。书中推荐的入门读物有《社会心理学》《第一本经济学》《学会提问》。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="career">职业方向与岗位选择</strong><span>方向看承担什么，岗位看价值与匹配。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="career">
+            <thead><tr><th scope="col">知识点</th><th scope="col">说明</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">专业、管理与业务方向</th><td>专业方向深化产品判断，管理方向通过团队放大产出，业务方向承担更完整的经营责任。新产品、创业和海外机会也会带来不同的能力要求。</td></tr>
+              <tr><th scope="row">判断岗位的价值</th><td>同时看所做事情的价值、团队做成的概率，以及做成后的回报。</td></tr>
+              <tr><th scope="row">判断个人与岗位的匹配</th><td>结合自己的能力、偏好和阶段，考察业务、平台、上级或带教者，以及能获得怎样的产品经历。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="twelve">俞军产品经理十二条</strong><span>2005 年前后成型，含百度早期产品经理部分贡献，2009 年由云丰整理；收录于附录。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="twelve">
+            <thead><tr><th scope="col">条目</th><th scope="col">内容</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>产品经理首先是用户。</td></tr>
+              <tr><th scope="row">2</th><td>站在用户角度看待问题。</td></tr>
+              <tr><th scope="row">3</th><td>用户体验是一个完整的过程。</td></tr>
+              <tr><th scope="row">4</th><td>追求效果，不做没用的东西。</td></tr>
+              <tr><th scope="row">5</th><td>发现需求，而不是创造需求。</td></tr>
+              <tr><th scope="row">6</th><td>决定不做什么往往比决定做什么更重要。</td></tr>
+              <tr><th scope="row">7</th><td>用户是很难被教育的，要迎合用户，而不是改变用户。</td></tr>
+              <tr><th scope="row">8</th><td>关注最大多数用户，在关键点上超越竞争对手，快速上线，在实践中不断改进。</td></tr>
+              <tr><th scope="row">9</th><td>给用户稳定的体验预期。</td></tr>
+              <tr><th scope="row">10</th><td>如果不确定该怎么做，就先看别人是怎么做的。</td></tr>
+              <tr><th scope="row">11</th><td>把用户当作傻瓜，不要让用户思考和选择，替用户预先想好。</td></tr>
+              <tr><th scope="row">12</th><td>不要给用户不想要的东西，任何没用的东西对用户而言都是一种伤害。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <p class="relationship">角色演变和工作职能界定这个岗位做什么；选拔标准与价值公式回答选谁；用户模型和交易模型是能力成长的主线，六种经历、环境与阅读提供训练条件；职业方向最终是人与机会的匹配。十二条是早期实践的原则沉淀，可对照各模块理解。</p>
+      </section>
+    </div>
+  </figure>
+  <details class="source">
+    <summary>参考来源</summary>
+    <p>四个模块覆盖原书五个正文章节：什么是产品经理／企业、用户、产品／交易／决策／产品经理的选拔与成长；附录「俞军产品认知迭代史」中的产品经理十二条与讲座内容分别并入本模块。章节以微信读书目录核对，知识点依据可见原文摘录整理，小节名称与案例经公开资料交叉核对。</p>
+    <p><a href="https://weread.qq.com/web/reader/1cc3252071adc3b11cc0162">微信读书</a> ／ <a href="https://www.dedao.cn/ebook/detail?id=YxRj1dbLGNgA2oaD6VBevmQZ7rnbYWmD5q0kyOKRMzJpX9lP5dxqE41j8De2pmOP">得到电子书目录</a> ／ <a href="https://notlsd.github.io/2020/09/01/yu-jun-product-methodology/">公开书摘</a> ／ <a href="https://www.cnblogs.com/pandaboy1123/p/15845416.html">决策案例目录</a></p>
+  </details>
+  <noscript>开启 JavaScript 可展开四个模块。</noscript>
+</main>
+<script>
+'use strict';
+if (window.frameElement) document.documentElement.classList.add('embedded');
+const modules = [...document.querySelectorAll('#knowledge-map > .module')];
+function setOpen(button, open) {
+  button.setAttribute('aria-expanded', String(open));
+  document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+  button.querySelector('.toggle').textContent = open ? '−' : '+';
+}
+for (const button of modules) {
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'false';
+    for (const other of modules) setOpen(other, open && other === button);
+  });
+}
+</script>
+</body>
+</html>
