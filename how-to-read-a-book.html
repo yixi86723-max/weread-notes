@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>《如何阅读一本书》知识结构</title>
+<style>
+:root{color-scheme:light;--page:#fdfdfc;--ink:#20261f;--muted:#6f7a70;--link:#0a6b4e;--soft:#eaf3ed;--root:#123528;--root-ink:#f2faf5;--root-muted:#c2dccd;--font:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#131814;--ink:#e8efe9;--muted:#9db0a1;--link:#5fc4a4;--soft:#1c2b22;--root:#1c3a2c}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 var(--font)}a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+main{width:min(100%,1060px);margin:auto;padding:clamp(22px,5vw,54px) clamp(18px,5vw,56px) 32px}.embedded{overflow:hidden}.embedded main{width:100%;margin:0;padding:0 0 8px}.book{margin-bottom:22px}h1{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.15;letter-spacing:.03em;margin:0 0 6px}.book p{margin:0;color:var(--muted);font-size:clamp(14px,2vw,17px)}
+figure{margin:0}.root{padding:clamp(18px,3.5vw,32px);background:var(--root);color:var(--root-ink);border-radius:6px}.root p{margin:0 0 6px;font-size:13px;color:var(--root-muted)}.root h2{margin:0;max-width:38ch;font-size:clamp(1.35rem,3vw,2.15rem);line-height:1.35;text-wrap:balance}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;margin-top:14px}.module{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 6px;padding:12px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.module:hover,.module[aria-expanded="true"]{background:var(--soft)}.module[aria-expanded="true"] .module-title{color:var(--link)}.module-title{font-size:clamp(16px,2.2vw,19px);font-weight:800;line-height:1.45}.module-summary{grid-column:1/-1;color:var(--muted);font-size:14px}.toggle{color:var(--link);font-size:20px;line-height:1.3}
+.branch{grid-column:1/-1;grid-row:2;margin-top:8px;padding:4px 14px 2px}.relationship{margin:8px 0 12px;color:var(--muted);font-size:13px;max-width:80ch}
+.strategy{--label-width:10.5rem;--summary-gap:10px}.strategy > summary{display:grid;grid-template-columns:var(--label-width) minmax(0,1fr) 24px;align-items:baseline;gap:var(--summary-gap);min-height:46px;padding:8px 0;list-style:none;cursor:pointer}.strategy > summary::-webkit-details-marker{display:none}.strategy > summary::after{content:"+";color:var(--link);font-size:20px;text-align:center;line-height:1}.strategy[open] > summary::after{content:"−"}.strategy > summary:hover,.strategy[open] > summary{color:var(--link)}.strategy > summary span{color:var(--muted);font-size:14px}.strategy-content{padding:2px 0 12px;font-size:14px}
+@media(width > 720px){.strategy-content{padding-left:calc(var(--label-width) + var(--summary-gap))}}
+.module-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.module-table th,.module-table td{padding:8px 12px;vertical-align:top}.module-table thead{background:var(--soft);color:var(--link)}.module-table thead th:first-child{width:24%}.module-table tbody tr+tr{border-top:1px solid color-mix(in srgb,var(--muted) 18%,transparent)}.subpoint{display:block;margin-top:5px}
+.source{margin-top:18px;font-size:13px;color:var(--muted)}.source summary{width:fit-content;cursor:pointer;padding:5px 0}.source p{margin:4px 0 0}
+@media(max-width:720px){.map{display:block;margin-top:10px}.module{width:100%;margin-top:4px}.branch{margin-top:4px;padding:2px 12px}.strategy > summary{grid-template-columns:minmax(0,1fr) 20px;gap:4px 6px}.strategy > summary span{grid-column:1/-1;grid-row:2}.strategy > summary::after{grid-column:2;grid-row:1}.module-table thead th:first-child{width:34%}.module-table th,.module-table td{padding:6px}}
+@media print{:root{color-scheme:light;--page:#fff;--ink:#111;--muted:#333;--link:#111;--root:#fff;--root-ink:#111;--root-muted:#333}.root{border:1px solid #777}main{padding:0}.toggle{display:none}.module,.module-table tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+  <header class="book"><h1>如何阅读一本书</h1><p>莫提默·J. 艾德勒、查尔斯·范多伦 著 ／ 郝明义、朱衣 译</p></header>
+  <figure aria-labelledby="thesis">
+    <div class="root"><p>全书核心</p><h2 id="thesis">先明确为什么读，再根据目的和读物选择读法，最后把时间用在能持续提高理解力的书上。</h2></div>
+    <div class="map" id="knowledge-map">
+      <button class="module" type="button" id="principles" aria-controls="principles-detail" aria-expanded="false"><span class="module-title">阅读的目的与原理</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">为什么读，理解是怎么发生的。</span></button>
+      <section class="branch" id="principles-detail" aria-labelledby="principles" hidden>
+        <details class="strategy">
+          <summary><strong id="goals">阅读的三种目的</strong><span>区分娱乐、获取资讯和增进理解。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="goals">
+            <thead><tr><th scope="col">知识点</th><th scope="col">要点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">为娱乐而读</th><td>享受阅读本身。无需把每次阅读都变成研究；而读文学也不只是娱乐，它还能加深对人的经验的理解。</td></tr>
+              <tr><th scope="row">为获取资讯而读</th><td>用自己已经具备的理解能力获取新事实。变化在于<strong>知道得更多</strong>。</td></tr>
+              <tr><th scope="row">为增进理解而读</th><td>借助一本起初不能完全读懂的书，理解事实、概念或观点之间原先没看清的关系。变化在于<strong>对同一件事看得更深</strong>。这是全书重点训练的目标。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="understanding">理解是怎样发生的</strong><span>作者提供线索，读者主动完成理解。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="understanding">
+            <thead><tr><th scope="col">知识点</th><th scope="col">要点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">阅读是主动的</th><td>作者提供文字和线索，读者要自己辨认重点、建立联系、解释难点。看完了文字，不等于接住了作者的意思。</td></tr>
+              <tr><th scope="row">阅读是一种有指导的发现</th><td>向书学习不同于毫无指引地自行探索，但书是缺席的老师，不能当面解释。读者必须提出问题，再用上下文、推理和必要的外部资料寻求答案。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="questions">主动阅读的四个基本问题</strong><span>先理解整体和细部，再评价，并判断所得。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="questions">
+            <thead><tr><th scope="col">知识点</th><th scope="col">用来检查什么</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">全书整体在谈什么？</th><td>能否说清主题，以及各部分怎样组成整体。</td></tr>
+              <tr><th scope="row">作者具体说了什么，怎么说的？</th><td>能否说明关键内容及其表达方式；论说书尤其要看主张和论证。</td></tr>
+              <tr><th scope="row">它说得有道理吗？全部如此，还是部分如此？</th><td>先理解再判断。论说书检验论证是否成立；文学作品不能照搬事实核查的标准。</td></tr>
+              <tr><th scope="row">这对我有什么意义？</th><td>读完以后，自己的理解有什么变化？如果是实用书，还要判断是否接受建议并付诸行动。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <p class="relationship">阅读目的决定想得到什么；要增进理解，读者就必须主动。四个问题把主动阅读变成可以检验的做法。</p>
+      </section>
+
+      <button class="module" type="button" id="methods" aria-controls="methods-detail" aria-expanded="false"><span class="module-title">读法的选择与运用</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">目的决定读多深，书的类型决定具体怎么读。</span></button>
+      <section class="branch" id="methods-detail" aria-labelledby="methods" hidden>
+        <details class="strategy">
+          <summary><strong id="levels">按目的选择阅读层次</strong><span>四个层次是逐层累积的能力，不是每本书必走的流程。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="levels">
+            <thead><tr><th scope="col">知识点</th><th scope="col">怎么读</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">基础阅读</th><td><strong>读懂文字。</strong>从阅读准备、识字初读，到扩大词汇和阅读范围，再到能联系上下文、独立读懂文字。这是其他层次的前提。</td></tr>
+              <tr><th scope="row">检视阅读</th><td><strong>在有限时间内把握全貌。</strong>速度服从理解：容易或次要之处可以快，重要而困难之处应该慢。<span class="subpoint"><strong>有系统的略读</strong>：看书名、序言、目录、索引和简介，选读关键章节和若干段落。先判断书的类型、主题和值不值得细读。</span><span class="subpoint"><strong>粗读</strong>：第一遍先连续读下去，不在每个生词或难句上停住。等整体有了轮廓，再处理关键难点。略读是先看地图，粗读是先走一遍。</span></td></tr>
+              <tr><th scope="row">分析阅读</th><td><strong>吃透一本书，并作出有依据的判断。</strong><span class="subpoint"><strong>看清结构</strong>：辨认类型和主题；概括全书；列出主要部分并说明它们如何组成整体；找出作者试图解决的问题。</span><span class="subpoint"><strong>解释内容</strong>：弄清关键词义；从关键句中找出主张；把分散的理由串成论证；判断哪些问题解决了、哪些没解决，以及作者是否意识到这些缺口。</span><span class="subpoint"><strong>公正评价</strong>：先确认理解，再赞同、反对或暂缓判断；不以争胜为目的，区分有根据的知识与意见。批评须指出知识不足、知识有误、推理不合逻辑或分析不完整。分析不完整并不意味着现有结论必然错误。</span></td></tr>
+              <tr><th scope="row">主题阅读</th><td><strong>围绕自己的问题，比较多本书。</strong>不是逐本做摘要，也不必先精读所有候选书。<span class="subpoint"><strong>准备</strong>：列出候选书单，用检视阅读筛选，并在筛选中逐步弄清自己要研究的问题。</span><span class="subpoint"><strong>比较</strong>：找相关段落，建立共同术语，提出共同问题，界定真正的分歧，再按问题的主次和关系组织讨论。用原文支持对各家观点的解释，尽量保持公允。</span></td></tr>
+            </tbody>
+          </table><p class="relationship">分析阅读以作者的问题为中心；主题阅读以读者的问题为中心。</p></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="genres">按读物类型调整读法</strong><span>解释事实、指导行动、呈现体验的作品，读法和评价标准不同。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="genres">
+            <thead><tr><th scope="col">知识点</th><th scope="col">读法</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">实用型的书</th><td>看作者要达成什么目标，推荐什么手段。有的书直接给规则，有的给原则，需要自己推导规则。分别问：我接受这个目标吗？手段有效、适合我的处境吗？如果都接受，下一步是行动，而不是停在口头赞同。</td></tr>
+              <tr><th scope="row">想象文学</th><td>先进入作品，让人物、情节和语言产生作用，再评价作者如何写成这种体验。不把人物台词当成作者的命题，也不拿检查事实的办法读虚构。<span class="subpoint"><strong>故事和小说</strong>：尽量连贯地读，跟住主线。</span><span class="subpoint"><strong>戏剧</strong>：想象文字如何在舞台上演出来。</span><span class="subpoint"><strong>抒情诗</strong>：先读完整首，再朗读和重读，留意声音、节奏和意象。</span></td></tr>
+              <tr><th scope="row">历史与纪实</th><td>区分发生的事、留下的材料、作者的叙述和解释。既问发生了什么，也问能从中理解什么。<span class="subpoint"><strong>历史书</strong>：对照不同史家如何记述和解释同一事件。</span><span class="subpoint"><strong>传记与自传</strong>：留意材料来源和作者立场。</span><span class="subpoint"><strong>时事</strong>：留意报道者掌握什么、遗漏什么。</span><span class="subpoint"><strong>文摘</strong>：知道内容已经过取舍，关键处可回原文。</span></td></tr>
+              <tr><th scope="row">科学与数学</th><td><span><strong>科学著作</strong>：追踪作者的问题，以及怎样从观察、实验或推论走到结论。</span><span class="subpoint"><strong>数学及科学书中的数学</strong>：先弄清定义、符号和前提，再跟着推导。</span><span class="subpoint"><strong>科普</strong>：留意哪些是证据、哪些是解释或帮助理解的类比。</span></td></tr>
+              <tr><th scope="row">哲学</th><td>从作者提出的根本问题入手，找出论证依赖的经验、概念和前提。对话、论文、体系或格言的表达不同，但都要理解理由，再作自己的判断。原书也提醒，哲学论证、以信仰为出发点的神学和在特定传统中被视为权威的经典，不能用同一种方式对待。</td></tr>
+              <tr><th scope="row">社会科学</th><td>区分调查材料、事实解释和价值主张，留意同一个词在不同学科中的不同含义。题目经常跨越多个领域，单本书未必讲得完整，因此尤其适合围绕问题做主题阅读。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="aids">用笔记和外部资料辅助阅读</strong><span>记录自己的理解；遇到理解缺口，再向外求助。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="aids">
+            <thead><tr><th scope="col">知识点</th><th scope="col">要点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">用笔记记录自己的理解</th><td>划线、写疑问、交叉标记相关段落，或用自己的话概括。<strong>结构笔记</strong>记全书骨架；<strong>概念笔记</strong>记概念、主张和论证；<strong>辩证笔记</strong>围绕共同问题记多位作者的回答和分歧。</td></tr>
+              <tr><th scope="row">先尽力读书本身，再按缺口求助</th><td>优先用上下文和全书结构理解作者。仍有困难时，用相关经验帮助理解，用其他书补背景或对照，用导读和评论核对解释，用字典查词义、用百科全书查事实和背景。外部资料不替代自己的判断。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <p class="relationship">同一本实用书，判断值不值得读可以先检视；想采用它的做法，需要进一步分析；想比较几个作者的建议，则转向主题阅读。</p>
+      </section>
+
+      <button class="module" type="button" id="growth" aria-controls="growth-detail" aria-expanded="false"><span class="module-title">选书与心智成长</span><span class="toggle" aria-hidden="true">+</span><span class="module-summary">哪些书值得投入，怎样越读越会读。</span></button>
+      <section class="branch" id="growth-detail" aria-labelledby="growth" hidden>
+        <details class="strategy">
+          <summary><strong id="selection">根据成长价值分配阅读时间</strong><span>看一本书对当前的自己能带来什么，而不是按它的体裁分类。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="selection">
+            <thead><tr><th scope="col">知识点</th><th scope="col">要点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">略读就够的书</th><td>有些书主要提供资讯或娱乐，达到当前目的即可，不必一律精读。</td></tr>
+              <tr><th scope="row">值得精读一遍的书</th><td>有些书能拓展原有理解，值得认真分析；充分理解以后，回查笔记或个别段落就够了。</td></tr>
+              <tr><th scope="row">值得反复读的书</th><td>少数书第一次能读懂一部分，等经验和理解力增长，再读还能得到新的认识。值得重读，不是因为第一次没记牢，而是因为下一次还能读出新东西。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <details class="strategy">
+          <summary><strong id="practice">在挑战与练习中增长理解力</strong><span>选有挑战的书来练，把规则练成习惯。</span></summary>
+          <div class="strategy-content"><table class="module-table" aria-labelledby="practice">
+            <thead><tr><th scope="col">知识点</th><th scope="col">要点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">选需要自己多走一步的书</th><td>总读已经完全能理解的东西，可能增加资讯，却不能训练更高的阅读能力。也不是越晦涩越好：有价值的难书能让理解往前走，只是难懂不等于有深度。</td></tr>
+              <tr><th scope="row">把规则练成习惯</th><td>起初有意识地练习抓结构、解释和评价；熟练以后，这些动作可以自然交替。进步的标志是遇到新书时能运用，而不是只记住规则的名字。</td></tr>
+              <tr><th scope="row">获得两重成长</th><td>读有挑战的好书，既让人<strong>更会读书</strong>，也让人<strong>更理解世界和自己</strong>。增长后的理解力又改变了下一次选什么、重读时能看见什么。</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+        <p class="relationship">阅读目的给出方向，读法把目的变成行动，选书与练习提高理解力；提高后的理解力进入下一轮阅读。</p>
+      </section>
+    </div>
+  </figure>
+  <details class="source">
+    <summary>参考来源</summary>
+    <p>依据 1972 年英文增订版正文整理，中文版目录用于核对结构。三个模块按知识关系重组，不照搬原书篇章；附录的推荐书目和练习测验分别用于选书和练习。</p>
+    <p><a href="https://www.cp.com.cn/book/b80769f6-f.html">商务印书馆中文版书目</a> ／ <a href="https://andymatuschak.org/files/papers/Adler%2C%20van%20Doren%20-%201972%20-%20How%20to%20Read%20a%20Book.pdf">1972 年英文增订版正文</a></p>
+  </details>
+  <noscript>开启 JavaScript 可展开三个模块。</noscript>
+</main>
+<script>
+'use strict';
+if (window.frameElement) document.documentElement.classList.add('embedded');
+const modules = [...document.querySelectorAll('#knowledge-map > .module')];
+function setOpen(button, open) {
+  button.setAttribute('aria-expanded', String(open));
+  document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+  button.querySelector('.toggle').textContent = open ? '−' : '+';
+}
+for (const button of modules) {
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'false';
+    for (const other of modules) setOpen(other, open && other === button);
+  });
+}
+</script>
+</body>
+</html>

@@ -10,6 +10,7 @@
 
 | 书名 | 分类 | 笔记 |
 |---|---|---|
+| 如何阅读一本书 | 教育学习 · 学习方法 | 阅读的目的与原理 / 读法的选择与运用 / 选书与心智成长 |
 | 俞军产品方法论 | 商业财经 · 产品与运营 | 企业、用户与产品的价值关系 / 交易模型 / 决策与落地 / 产品经理的能力与成长 |
 | 写给大家看的设计书（第 4 版） | 艺术设计 · 设计 | 设计四原则 / 色彩运用 / 字体与文字排版 / 版面综合应用 |
 | 认知觉醒：开启自我改变的原动力 | 心理自助 · 个人成长 | 原理（大脑 / 潜意识 / 元认知） / 方法（专注 / 学习 / 行动 / 情绪调节 / 五件套） |
@@ -22,7 +23,7 @@
 ## 结构
 
 - `index.html` — 汇总网（交付物，单文件）
-- `simple-and-usable.html` / `beyond-feelings.html` / `rapport.html` / `cognition-awakening.html` / `non-designers-design-book.html` / `yujun-product-methodology.html` — 笔记源文件
+- `simple-and-usable.html` / `beyond-feelings.html` / `rapport.html` / `cognition-awakening.html` / `non-designers-design-book.html` / `yujun-product-methodology.html` / `how-to-read-a-book.html` — 笔记源文件
 - `assets/` — 封面图、logo、书目数据源（构建单文件时使用）
 
 ## 加新书

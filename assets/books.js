@@ -11,6 +11,7 @@ window.TAXONOMY = [
   { name: '艺术设计', subs: ['绘画','摄影','音乐','设计','建筑','电影与戏剧','书法篆刻'] }
 ];
 window.BOOKS = [
+  {"id":"how-to-read-a-book","title":"如何阅读一本书","author":"莫提默·J. 艾德勒、查尔斯·范多伦","translator":"郝明义、朱衣","publisher":"商务印书馆","category":"教育学习","subcategory":"学习方法","tags":["主动阅读","分析阅读","主题阅读","选书"],"cover":"assets/cover-9787100040945.jpg","note":"how-to-read-a-book.html","updatedAt":"2026-12-03 17:15","weread":"","intro":"先明确阅读目的，再按目的选择阅读层次、按读物类型调整读法，最后通过选书、练习和重读持续提升理解力。"},
   {"id":"yujun-product-methodology","title":"俞军产品方法论","author":"俞军等","translator":"","publisher":"中信出版集团","category":"商业财经","subcategory":"产品与运营","tags":["产品经理","用户价值","交易模型","决策"],"cover":"assets/cover-28165041.jpg","note":"yujun-product-methodology.html","updatedAt":"2026-12-02 15:37","weread":"https://weread.qq.com/web/reader/1cc3252071adc3b11cc0162","intro":"以经济学的视角重述产品经理的工作：企业、用户与产品如何交换价值，交易模型如何解释各方的效用与成本，理性决策怎样落地，以及产品经理的选拔、能力成长与职业方向。"},
   {"id":"non-designers-design-book","title":"写给大家看的设计书（第4版）","author":"Robin Williams（罗宾·威廉姆斯）","translator":"苏金国、李盼等","publisher":"人民邮电出版社","category":"艺术设计","subcategory":"设计","tags":["平面设计","设计原则","色彩","排版"],"cover":"assets/cover-907758.jpg","note":"non-designers-design-book.html","updatedAt":"2026-12-01 16:10","weread":"https://weread.qq.com/web/reader/bd1326605dd9eebd18b21f1","intro":"从亲密性、对齐、重复、对比四条原则入手，讲解如何用色彩和字体建立层次，并通过名片、传单、简报、宣传册等实例练习组织版面。"},
   {
